@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact, Marie Mauny</title>
+<meta name="description" content="Écrivez à Marie Mauny, accompagnante émotionnelle et énergétique à La Bruffière : une question avant de réserver ? Réponse sous 24 h.">
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F7E4DE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="/">Marie&nbsp;Mauny</a>
+  <nav id="menu" aria-label="Menu principal">
+    <a href="/#about">À propos</a>
+    <a href="/#seance">Femme</a>
+    <a href="/#jeune-maman">Jeune maman</a>
+    <a href="/#enfants">Enfant</a>
+    <a href="/#premiere">Première fois</a>
+    <a href="/contact" aria-current="page">Contact</a>
+  </nav>
+  <div class="actions">
+    <a class="insta" href="https://www.instagram.com/mariemauny_accompagnante/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="cta solid small" href="/reserver">Réserver</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
+</header>
+
+<main class="view">
+  <section class="contact-page tone-blush">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Contact</span>
+        <h1>Écrivez-<span class="script">moi</span></h1>
+        <p>Une question avant de réserver ? Dites-moi simplement ce dont vous avez besoin, je vous réponds sous 24 h.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="panel" id="contactPanel">
+          <form id="contactForm" novalidate>
+            <div class="alert" id="contactError" role="alert"></div>
+            <div class="fields" style="margin-top:0">
+              <div class="f"><label for="c-prenom">Prénom</label><input id="c-prenom" name="prenom" required autocomplete="given-name" aria-describedby="e-prenom"><span class="err" id="e-prenom" aria-live="polite"></span></div>
+              <div class="f"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email" aria-live="polite"></span></div>
+              <div class="f full"><label for="c-tel">Téléphone <span style="text-transform:none;letter-spacing:0">(facultatif)</span></label><input id="c-tel" name="tel" type="tel" autocomplete="tel"></div>
+              <div class="f full"><label for="c-msg">Votre message</label><textarea id="c-msg" name="message" required maxlength="5000" style="min-height:150px" aria-describedby="e-message"></textarea><span class="err" id="e-message" aria-live="polite"></span></div>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="c-website">Ne pas remplir</label><input id="c-website" name="website" tabindex="-1" autocomplete="off"></div>
+            <label class="consent"><input type="checkbox" id="c-consent" name="consent" aria-describedby="e-consent"><span>J'accepte que ces informations soient utilisées par Marie Mauny pour me recontacter. Elles ne sont ni revendues ni transmises à des tiers. <a href="/confidentialite">Politique de confidentialité</a>.</span></label>
+            <span class="err" id="e-consent" aria-live="polite"></span>
+            <div class="nav-row"><span></span><button class="cta solid" type="submit" id="contactSubmit">Envoyer le message</button></div>
+          </form>
+          <div class="thanks" id="contactThanks" hidden tabindex="-1">
+            <p class="script">Merci</p>
+            <p>Votre message est bien arrivé. Je vous réponds sous 24 h.</p>
+          </div>
+        </div>
+        <div class="panel coords-list">
+          <div class="c"><div class="lab">Téléphone</div><div class="val"><a href="tel:+33608005605">06 08 00 56 05</a></div></div>
+          <div class="c"><div class="lab">Instagram</div><div class="val"><a href="https://www.instagram.com/mariemauny_accompagnante/" target="_blank" rel="noopener">mariemauny_accompagnante</a></div></div>
+          <div class="c"><div class="lab">Lieu</div><div class="val">La Bruffière</div></div>
+          <div class="book-cta"><p>Vous savez déjà ce qu'il vous faut ? Réservez directement votre créneau.</p><a class="cta solid small" href="/reserver">Réserver</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="fb">Marie Mauny</div>
+  <div class="fs">accompagnante émotionnelle &amp; énergétique</div>
+  <div class="line">06 08 00 56 05 · La Bruffière · @mariemauny_accompagnante</div>
+  <div class="line"><strong>Moyens de paiement :</strong> chèque ou espèces</div>
+  <div class="links"><a href="/confidentialite">Politique de confidentialité</a><a href="/mentions-legales">Mentions légales</a></div>
+  <div class="legal">Les séances proposées sont des soins de bien-être et de relaxation. Elles ne se substituent en aucun cas à un avis, un diagnostic ou un traitement médical.<br>SIRET : 130 932 726 00016</div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/contact.js"></script>
+</body>
+</html>

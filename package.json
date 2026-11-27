@@ -1,0 +1,20 @@
+{
+  "name": "mariemauny",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/src/migrate.js && node --env-file-if-exists=.env server/src/index.js",
+    "dev": "node --env-file-if-exists=.env --watch server/src/index.js",
+    "migrate": "node --env-file-if-exists=.env server/src/migrate.js",
+    "test": "DATABASE_URL=postgres://localhost/mariemauny_test node --test --test-concurrency=1 \"server/test/*.test.js\"",
+    "hash-password": "node server/src/hash-password.js"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.0",
+    "hono": "^4.6.0",
+    "postgres": "^3.4.0"
+  }
+}

@@ -1,3 +1,6 @@
 .claude/
 .DS_Store
 .nextstep-files/
+.env
+.env.*
+node_modules/

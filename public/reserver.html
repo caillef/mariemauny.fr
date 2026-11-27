@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Réserver un rendez-vous, Marie Mauny</title>
+<meta name="description" content="Réservez en ligne votre séance avec Marie Mauny, accompagnante émotionnelle et énergétique à La Bruffière : choisissez la séance, la date et l'heure.">
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F7E4DE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="brand" href="/">Marie&nbsp;Mauny</a>
+  <nav id="menu" aria-label="Menu principal">
+    <a href="/#about" aria-current="page">À propos</a>
+    <a href="/#seance" aria-current="page">Femme</a>
+    <a href="/#jeune-maman" aria-current="page">Jeune maman</a>
+    <a href="/#enfants" aria-current="page">Enfant</a>
+    <a href="/#premiere" aria-current="page">Première fois</a>
+    <a href="/contact">Contact</a>
+  </nav>
+  <div class="actions">
+    <a class="insta" href="https://www.instagram.com/mariemauny_accompagnante/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="cta solid small" href="/reserver">Réserver</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
+</header>
+
+<main class="view" id="bookApp">
+  <div class="book wrap">
+    <div class="stepper" id="stepper" aria-label="Progression"></div>
+    <div class="bk">
+      <aside class="bk-side" id="bkSide"></aside>
+      <section class="bk-main">
+
+        <div data-step="1">
+          <h1 class="h2like" id="h-1" tabindex="-1">Choisissez votre séance</h1>
+          <p class="sub">La durée et le tarif sont indiqués pour chaque séance.</p>
+          <div class="svcs" id="svcs"></div>
+          <div class="info">
+            <h3>Avant de réserver</h3>
+            <ul>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Lieu :</strong> La Bruffière. L'adresse exacte vous est envoyée dans le mail de confirmation.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><strong>Règlement :</strong> en fin de séance, par chèque ou en espèces. Pas de paiement en ligne.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><strong>Déplacer ou annuler :</strong> répondez simplement au mail de confirmation.</span></li>
+            </ul>
+            <p class="legal">Ces séances sont des soins de bien-être et de relaxation. Elles ne se substituent en aucun cas à un avis ou à un traitement médical.</p>
+          </div>
+          <div class="nav-row"><span></span><button class="cta solid" id="to2" type="button" disabled>Choisir une date</button></div>
+        </div>
+
+        <div data-step="2" hidden>
+          <h2 id="h-2" tabindex="-1">Choisissez une date</h2>
+          <p class="sub">Fuseau horaire : heure de Paris. Réservation possible de 48 h à 6 mois à l'avance.</p>
+          <div class="alert" id="pickError" role="alert"></div>
+          <p class="loading" id="pickLoading" role="status">Chargement des disponibilités…</p>
+          <div class="pick" id="pick" hidden>
+            <div>
+              <div class="cal-head"><button id="prevM" type="button" aria-label="Mois précédent">&#8249;</button><span class="month" id="monthLbl" aria-live="polite"></span><button id="nextM" type="button" aria-label="Mois suivant">&#8250;</button></div>
+              <div class="cal" id="cal" role="group" aria-label="Choisissez un jour"></div>
+              <div class="cal-note"><span class="sw" style="background:rgba(var(--terracotta-rgb),.12)"></span>Jours avec des créneaux disponibles</div>
+            </div>
+            <div class="times" id="times" hidden></div>
+          </div>
+          <p class="none-left" id="noSlots" hidden>Aucun créneau n'est disponible pour le moment. Vous pouvez <a href="/contact">m'écrire</a> ou m'appeler au <a href="tel:+33608005605">06 08 00 56 05</a>.</p>
+          <div class="hold" id="holdBox" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="holdText"></span></div>
+          <div class="nav-row"><button class="back" type="button" data-go="1">&larr; Changer de séance</button><span></span></div>
+        </div>
+
+        <div data-step="3" hidden>
+          <h2 id="h-3" tabindex="-1">Vos coordonnées</h2>
+          <p class="sub">Pour vous envoyer la confirmation et le rappel.</p>
+          <div class="alert" id="formError" role="alert"></div>
+          <form id="detailsForm" novalidate>
+            <div class="fields">
+              <div class="f"><label for="prenom">Prénom</label><input id="prenom" name="prenom" required autocomplete="given-name" aria-describedby="e-prenom"><span class="err" id="e-prenom" aria-live="polite"></span></div>
+              <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email" aria-live="polite"></span></div>
+              <div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" required autocomplete="tel" aria-describedby="e-tel"><span class="err" id="e-tel" aria-live="polite"></span></div>
+              <div class="f"><label for="ville">Ville</label><input id="ville" name="ville" required autocomplete="address-level2" aria-describedby="e-ville"><span class="err" id="e-ville" aria-live="polite"></span></div>
+              <div class="f full"><label for="message">Un mot pour Marie <span style="text-transform:none;letter-spacing:0">(facultatif)</span></label><textarea id="message" name="message" maxlength="2000" placeholder="Ce que vous avez envie de me dire, même en quelques mots."></textarea></div>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+            <label class="consent"><input type="checkbox" id="consent" name="consent" aria-describedby="e-consent"><span>J'accepte que ces informations soient utilisées par Marie Mauny pour gérer mon rendez-vous. Elles ne sont ni revendues ni transmises à des tiers. <a href="/confidentialite">Politique de confidentialité</a>.</span></label>
+            <span class="err" id="e-consent" aria-live="polite"></span>
+            <div class="hold" id="holdBox3" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="holdText3"></span></div>
+            <div class="nav-row"><button type="button" class="back" data-go="2">&larr; Changer de date</button><button class="cta solid" type="submit">Voir le récapitulatif</button></div>
+          </form>
+        </div>
+
+        <div data-step="4" hidden>
+          <h2 id="h-4" tabindex="-1">Récapitulatif</h2>
+          <p class="sub">Vérifiez avant de confirmer. Le créneau est réservé dès la confirmation.</p>
+          <div class="recap" id="recap"></div>
+          <div class="pay-note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><strong>Règlement en fin de séance, par chèque ou en espèces.</strong> Pensez à prévoir l'appoint si possible.</span></div>
+          <div class="alert" id="confirmError" role="alert"></div>
+          <div class="hold" id="holdBox4" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="holdText4"></span></div>
+          <div class="nav-row"><button class="back" type="button" data-go="3">&larr; Modifier mes informations</button><button class="cta solid" id="confirmBtn" type="button">Confirmer le rendez-vous</button></div>
+        </div>
+
+        <div data-step="5" hidden>
+          <div class="done">
+            <div class="tick"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <h2 class="script" id="h-5" tabindex="-1">Rendez-vous confirmé</h2>
+            <p class="lead" id="doneLead"></p>
+            <div class="recap" id="doneRecap"></div>
+            <div class="row"><a class="cta" href="/">Retour au site</a></div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="fb">Marie Mauny</div>
+  <div class="fs">accompagnante émotionnelle &amp; énergétique</div>
+  <div class="line">06 08 00 56 05 · La Bruffière · @mariemauny_accompagnante</div>
+  <div class="line"><strong>Moyens de paiement :</strong> chèque ou espèces</div>
+  <div class="links"><a href="/confidentialite">Politique de confidentialité</a><a href="/mentions-legales">Mentions légales</a></div>
+  <div class="legal">Les séances proposées sont des soins de bien-être et de relaxation. Elles ne se substituent en aucun cas à un avis, un diagnostic ou un traitement médical.<br>SIRET : 130 932 726 00016</div>
+</footer>
+<script src="/assets/site.js"></script>
+<script src="/assets/reserver.js"></script>
+</body>
+</html>

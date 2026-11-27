@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Espace Marie</title>
+<meta name="description" content="Administration du site de Marie Mauny.">
+<link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F7E4DE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<div id="adminApp">
+<main class="view noheader" id="v-login" hidden>
+  <div class="adm-login tone-blush">
+    <div class="panel">
+      <img src="/logo.png" alt="">
+      <h1>Espace Marie</h1>
+      <p>Connectez-vous pour gérer vos disponibilités et vos rendez-vous.</p>
+      <form id="loginForm">
+        <div class="f"><label for="pwd">Mot de passe</label><input id="pwd" type="password" autocomplete="current-password" required></div>
+        <div class="alert" id="loginError" role="alert"></div>
+        <button class="cta solid" type="submit" id="loginBtn">Se connecter</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<main class="view noheader" id="v-admin" hidden>
+  <div class="adm-bar">
+    <span class="t">Espace Marie<small>Administration</small></span>
+    <div class="tabs" id="admTabs">
+      <button type="button" data-go="rdvs">Rendez-vous</button>
+      <button type="button" data-go="agenda">Agenda</button>
+    </div>
+    <button class="link" type="button" id="logoutBtn">Se déconnecter</button>
+  </div>
+  <div class="adm-body">
+    <div class="alert" id="admError" role="alert"></div>
+    <div id="adm-rdvs">
+      <div class="adm-top"><h1>Rendez-vous à venir</h1></div>
+      <div id="rdvList" aria-live="polite"></div>
+    </div>
+    <div id="adm-agenda" class="adm-section">
+      <div class="adm-top">
+        <h1>Agenda</h1>
+        <div class="week-nav">
+          <button type="button" id="wPrev" aria-label="Semaine précédente">&larr;</button>
+          <span class="lbl" id="wLbl" aria-live="polite"></span>
+          <button type="button" id="wNext" aria-label="Semaine suivante">&rarr;</button>
+          <button type="button" id="wToday">Aujourd'hui</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="sw free"></i>Disponible (interrupteur pour bloquer)</span>
+        <span><i class="sw booked"></i>Réservé</span>
+        <span><i class="sw blocked"></i>Bloqué (masqué pour les clientes)</span>
+      </div>
+      <div class="week" id="week"></div>
+      <div class="weekly-rule">
+        <span><strong>Semaine type :</strong> chaque vendredi et samedi à 9h30, 14h30 et 17h30. Les autres jours s'ouvrent au cas par cas avec « Ajouter un horaire ».</span>
+      </div>
+    </div>
+  </div>
+</main>
+<dialog id="dlg"></dialog>
+</div>
+<script src="/assets/admin.js"></script>
+</body>
+</html>

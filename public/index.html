@@ -92,10 +92,15 @@
     background:rgba(247,228,222,0);transition:background .4s ease, box-shadow .4s ease;
   }
   header.nav.scrolled{background:rgba(var(--shell-rgb),.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(var(--terracotta-rgb),.12)}
-  .nav .brand{font-family:'Playfair Display',serif;font-size:1.05rem;letter-spacing:.04em}
+  .nav .brand{font-family:'Playfair Display',serif;font-size:1.05rem;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
   .nav nav{display:flex;gap:30px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
   .nav nav a{text-decoration:none;color:var(--ink-soft);transition:color .25s}
   @media(hover:hover){.nav nav a:hover{color:var(--terracotta)}}
+
+  .nav .actions{display:flex;align-items:center;gap:14px}
+  .nav .insta{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:var(--terracotta);text-decoration:none}
+  .nav .insta svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  @media(hover:hover){.nav .insta:hover{background:rgba(var(--terracotta-rgb),.1)}}
 
   /* burger */
   .burger{
@@ -115,7 +120,7 @@
   body.menu-open .burger i::before{transform:translateY(7px) rotate(45deg)}
   body.menu-open .burger i::after{transform:translateY(-7px) rotate(-45deg)}
 
-  @media(max-width:720px){
+  @media(max-width:960px){
     .burger{display:flex}
     body.menu-open,html.menu-open{overflow:hidden}
     header.nav.menu-open-bg{background:transparent;box-shadow:none}
@@ -129,7 +134,8 @@
     }
     .nav nav a{color:var(--ink)}
     body.menu-open .nav nav{opacity:1;visibility:visible;transform:none}
-    body.menu-open .nav .brand{position:relative;z-index:60}
+    body.menu-open .nav .brand,.nav .actions{position:relative;z-index:60}
+    .nav .actions{gap:6px}
   }
 
   /* ---------- hero ---------- */
@@ -150,6 +156,11 @@
   }
   @media(hover:hover){.cta:hover{background:var(--terracotta);color:var(--shell);letter-spacing:.3em}}
   .cta:active{background:var(--terracotta);color:var(--shell)}
+  .cta.solid{background:var(--terracotta);color:var(--shell)}
+  @media(hover:hover){.cta.solid:hover{background:var(--ink);border-color:var(--ink)}}
+  .nav .cta.small{margin-top:0;padding:10px 22px;font-size:.72rem;letter-spacing:.2em}
+  @media(hover:hover){.nav .cta.small:hover{letter-spacing:.2em}}
+  @media(max-width:380px){.nav .brand{font-size:.92rem}.nav .cta.small{padding:9px 14px;letter-spacing:.14em}}
 
   /* four-word band */
   .pillars{
@@ -262,76 +273,16 @@
   .kids .box .cta{margin-top:44px}
   @media(max-width:720px){.kids .box{padding:62px 0}.kids .price{margin:34px auto 38px}}
 
-  /* ---------- formulaire ---------- */
-  .form{max-width:660px;margin:46px auto 0;text-align:left}
-  .form .flab{
-    display:block;text-align:center;font-size:.7rem;letter-spacing:.22em;
-    text-transform:uppercase;color:var(--taupe);margin-bottom:20px;
-  }
-  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-  .chip{position:relative;display:inline-block}
-  .chip input{position:absolute;inset:0;opacity:0;cursor:pointer}
-  .chip span{
-    display:inline-block;padding:11px 20px;border-radius:30px;
-    border:1px solid rgba(var(--terracotta-rgb),.38);font-size:.88rem;color:var(--ink-soft);
-    transition:background .25s ease,color .25s ease,border-color .25s ease;
-  }
-  .chip input:checked + span{background:var(--terracotta);border-color:var(--terracotta);color:var(--shell)}
-  .chip input:focus-visible + span{outline:2px solid var(--terracotta);outline-offset:3px}
-  .fields{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:38px}
-  .f.full{grid-column:1/-1}
-  .f label{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);margin-bottom:9px}
-  .f input,.f textarea{
-    width:100%;font-family:'Jost',sans-serif;font-weight:300;font-size:1rem;
-    color:var(--ink);background:var(--card);
-    border:1px solid rgba(var(--terracotta-rgb),.34);border-radius:12px;padding:14px 16px;
-    transition:border-color .25s ease;
-  }
-  .f input::placeholder,.f textarea::placeholder{color:var(--taupe);opacity:1}
-  .f input:focus,.f textarea:focus{outline:none;border-color:var(--terracotta)}
-  .f textarea{min-height:130px;resize:vertical;line-height:1.6}
-  .consent{
-    display:flex;gap:12px;align-items:flex-start;margin-top:28px;cursor:pointer;
-    font-size:.86rem;color:var(--ink-soft);line-height:1.6;
-  }
-  .consent input{
-    width:17px;height:17px;margin-top:4px;flex-shrink:0;
-    accent-color:var(--terracotta);cursor:pointer;
-  }
-  .form .submit{
-    display:block;margin:38px auto 0;background:none;cursor:pointer;font-family:'Jost',sans-serif;
-  }
-  .form .submit[disabled]{opacity:.55;cursor:progress}
-  .form .fstatus{text-align:center;font-size:.82rem;color:var(--terracotta);line-height:1.6}
-  .form .fstatus:not(:empty){margin-top:18px}
-  .form .note{text-align:center;font-size:.82rem;color:var(--taupe);margin-top:20px}
-  .thanks{text-align:center;padding:56px 0}
-  .thanks .script{
-    font-family:'Parisienne',cursive;font-size:2.4rem;color:var(--terracotta);line-height:1.2;
-  }
-  .thanks p+p{margin-top:14px;color:var(--ink-soft)}
-  @media(max-width:600px){.fields{grid-template-columns:1fr}}
-
-  /* ---------- valeurs refrain ---------- */
-  .values{padding:94px 0;text-align:center;position:relative;overflow:hidden}
-  .values h2{font-style:italic;font-size:clamp(1.7rem,3.6vw,2.4rem);max-width:20ch;margin:0 auto;color:var(--ink)}
-  .values .row{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:58px}
-  .values .v .w{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--terracotta)}
-  .values .v p{font-size:.86rem;color:var(--ink-soft);margin-top:10px}
-  .values .branch{top:-30px;left:-30px;width:260px;opacity:.35}
-  @media(max-width:760px){.values .row{grid-template-columns:1fr 1fr;gap:34px 20px}}
-
-  /* ---------- contact ---------- */
-  .contact{padding:104px 0 96px;text-align:center}
-  .contact .eyebrow{display:block;margin-bottom:18px}
-  .contact h2{font-size:clamp(2rem,4.4vw,3rem)}
-  .contact h2 .script{color:var(--terracotta);font-size:1.2em}
-  .contact p.intro{color:var(--ink-soft);max-width:46ch;margin:22px auto 0}
-  .coords{display:flex;justify-content:center;flex-wrap:wrap;gap:18px 48px;margin-top:46px}
-  .coords .c .lab{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe)}
-  .coords .c .val{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--ink);margin-top:6px}
-  .coords .c .val a{text-decoration:none;border-bottom:1px solid rgba(var(--terracotta-rgb),.4);padding-bottom:2px}
-  .contact .cta{margin-top:50px}
+  /* ---------- bande de réservation ---------- */
+  .book-band{padding:96px 0;text-align:center}
+  .book-band .eyebrow{display:block;margin-bottom:16px}
+  .book-band h2{font-size:clamp(2rem,4.4vw,3rem)}
+  .book-band h2 .script{color:var(--terracotta);font-size:1.2em}
+  .book-band p.intro{color:var(--ink-soft);max-width:46ch;margin:20px auto 0}
+  .book-band .row{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:38px}
+  .book-band .row .cta{margin-top:0}
+  .book-band .phone{margin-top:30px;font-size:.92rem;color:var(--ink-soft)}
+  .book-band .phone a{color:var(--terracotta);text-decoration:none;border-bottom:1px solid rgba(var(--terracotta-rgb),.4)}
 
   /* ---------- footer ---------- */
   footer{background:var(--ink);color:var(--shell);text-align:center;padding:54px 0}
@@ -345,6 +296,9 @@
   @media(hover:hover){footer .insta a:hover,footer .phone a:hover{color:var(--rose-light);border-bottom-color:var(--rose-light)}}
   footer .pay{margin-top:20px;font-size:.82rem;letter-spacing:.05em;color:rgba(var(--shell-rgb),.78)}
   footer .pay strong{font-weight:400;color:var(--rose-light)}
+  footer .links{margin-top:22px;font-size:.82rem;display:flex;gap:8px 22px;justify-content:center;flex-wrap:wrap}
+  footer .links a{color:rgba(var(--shell-rgb),.82);text-decoration:none;border-bottom:1px solid rgba(var(--shell-rgb),.28)}
+  @media(hover:hover){footer .links a:hover{color:var(--rose-light);border-bottom-color:var(--rose-light)}}
   footer .legal{margin-top:26px;font-size:.74rem;color:rgba(var(--shell-rgb),.62);letter-spacing:.05em}
 
   /* ---------- responsive ---------- */
@@ -355,7 +309,7 @@
     .about{padding:84px 0 78px}
     .soins{padding:86px 0 82px}
     .values{padding:80px 0}
-    .contact{padding:88px 0 82px}
+    .book-band{padding:84px 0 80px}
   }
   @media(max-width:720px){
     body{font-size:16px;line-height:1.7}
@@ -384,10 +338,9 @@
     .values .row{margin-top:42px;gap:30px 20px}
     .values .branch{width:170px;opacity:.3}
 
-    .contact{padding:76px 0 72px}
-    .contact p.intro{margin-top:18px}
-    .coords{flex-direction:column;gap:26px;margin-top:36px}
-    .contact .cta{margin-top:38px}
+    .book-band{padding:72px 0 70px}
+    .book-band p.intro{margin-top:18px}
+    .book-band .row{margin-top:30px}
 
     footer{padding:46px 0}
     footer .fb{font-size:1.2rem}
@@ -405,8 +358,6 @@
     .values .row{gap:28px 16px}
     .values h2{max-width:18ch}
     .values .v p{font-size:.82rem}
-    .coords .c .val{font-size:1.1rem}
-    .coords .c .val a{word-break:break-word}
   }
 
   /* ---------- reveal ---------- */
@@ -423,16 +374,22 @@
 <body>
 
 <header class="nav" id="nav">
-  <span class="brand">Marie&nbsp;Mauny</span>
-  <nav id="menu">
+  <a class="brand" href="/">Marie&nbsp;Mauny</a>
+  <nav id="menu" aria-label="Menu principal">
     <a href="#about">À propos</a>
     <a href="#seance">Femme</a>
     <a href="#jeune-maman">Jeune maman</a>
     <a href="#enfants">Enfant</a>
     <a href="#premiere">Première fois</a>
-    <a href="#contact">Contact</a>
+    <a href="/contact">Contact</a>
   </nav>
-  <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  <div class="actions">
+    <a class="insta" href="https://www.instagram.com/mariemauny_accompagnante/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="cta solid small" href="/reserver">Réserver</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu"><i></i></button>
+  </div>
 </header>
 
 <!-- HERO -->
@@ -456,7 +413,7 @@
   <div class="wrap">
     <img class="logo reveal" src="logo.png" width="497" height="488" alt="Marie Mauny, accompagnante émotionnelle et énergétique">
     <h1 class="welcome reveal"><span class="lead">Un accompagnement bienveillant</span> pour vous aider à vivre plus sereinement.</h1>
-    <a class="cta reveal" href="#contact">Réserver mon moment</a>
+    <a class="cta reveal" href="/reserver">Réserver mon moment</a>
   </div>
 </section>
 
@@ -515,7 +472,7 @@
 
     <p class="foot reveal">Il n’y a pas de menu à choisir : vous ne venez pas « prendre un massage ». Vous venez vivre un moment complet, construit pour vous, à chaque fois différent.</p>
 
-    <div class="cta-row reveal"><a class="cta" href="#contact">Réserver ma séance</a></div>
+    <div class="cta-row reveal"><a class="cta" href="/reserver">Réserver ma séance</a></div>
   </div>
 </section>
 
@@ -578,7 +535,7 @@
     <p class="foot reveal">Vous n’avez pas besoin d’être forte, ni d’attendre d’aller mal pour demander de l’aide. Vous avez le droit d’être entourée, soutenue et choyée.</p>
 
     <!-- TODO Marie : tarif du massage prénatal, et durée des trois prestations -->
-    <div class="cta-row reveal"><a class="cta" href="#contact">Prendre rendez-vous</a></div>
+    <div class="cta-row reveal"><a class="cta" href="/reserver">Prendre rendez-vous</a></div>
   </div>
 </section>
 
@@ -628,7 +585,7 @@
         </div>
       </div>
 
-      <a class="cta" href="#contact">Réserver une séance enfant</a>
+      <a class="cta" href="/reserver">Réserver une séance enfant</a>
     </div>
   </div>
 </section>
@@ -655,66 +612,24 @@
       </div>
       <div class="q reveal">
         <h3>Comment ça se passe ensuite ?</h3>
-        <p>Vous m’écrivez via le formulaire en bas de page. Je vous réponds sous 24 h et nous trouvons ensemble le créneau qui vous convient.</p>
+        <p>Vous choisissez en ligne la séance et le créneau qui vous convient, et vous recevez la confirmation par mail. Une question avant de réserver ? Écrivez-moi, je vous réponds sous 24 h.</p>
       </div>
       <!-- TODO Marie : ajouter ce qu'il faut prévoir (tenue, arrivée, stationnement) une fois le lieu confirmé -->
     </div>
   </div>
 </section>
 
-<!-- CONTACT -->
-<section class="contact tone-blush" id="contact">
+<!-- RÉSERVATION -->
+<section class="book-band tone-blush" id="reserver">
   <div class="wrap">
-    <span class="eyebrow reveal">Contact</span>
+    <span class="eyebrow reveal">Rendez-vous</span>
     <h2 class="reveal">Offrez-vous un <span class="script">temps pour vous</span></h2>
-    <p class="intro reveal">Dites-moi simplement ce dont vous avez besoin en ce moment. Je vous réponds sous 24 h et nous trouvons ensemble le moment qui vous convient.</p>
-
-    <div class="coords reveal">
-      <div class="c">
-        <div class="lab">Par téléphone</div>
-        <div class="val"><a href="tel:+33608005605">06 08 00 56 05</a></div>
-      </div>
+    <p class="intro reveal">Choisissez votre séance et le créneau qui vous convient, vendredi ou samedi. Vous recevez la confirmation par mail.</p>
+    <div class="row reveal">
+      <a class="cta solid" href="/reserver">Réserver un rendez-vous</a>
+      <a class="cta" href="/contact">Envoyer un message</a>
     </div>
-
-    <form class="form reveal" id="contactForm" novalidate>
-      <!-- honeypot anti-robot : invisible pour une humaine, coché par les bots -->
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <span class="flab">Ce qui vous amène (plusieurs choix possibles)</span>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="besoin" value="Je suis épuisée, je n’arrive plus à souffler"><span>Je suis épuisée</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="La charge mentale prend toute la place"><span>La charge mentale me submerge</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="Je n’ai plus de temps pour moi"><span>Je n’ai plus de temps pour moi</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="J’ai du mal à me reconnecter à mon corps"><span>Je me sens loin de mon corps</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="Je me sens tendue, nouée, irritable"><span>Je suis tendue, irritable</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="Je ne sais pas trop, j’ai juste besoin d’un moment pour moi"><span>Je veux juste un moment pour moi</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="Je suis enceinte, je souhaite un massage prénatal"><span>Je suis enceinte</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="Je viens d’accoucher, j’ai besoin d’être accompagnée"><span>Je viens d’accoucher</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="C’est pour l’atelier massage bébé"><span>L’atelier massage bébé</span></label>
-        <label class="chip"><input type="checkbox" name="besoin" value="C’est pour une séance enfant"><span>C’est pour mon enfant</span></label>
-      </div>
-
-      <div class="fields">
-        <div class="f"><label for="prenom">Prénom</label><input id="prenom" name="prenom" type="text" required autocomplete="given-name"></div>
-        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-        <div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" required autocomplete="tel"></div>
-        <div class="f"><label for="ville">Ville</label><input id="ville" name="ville" type="text" required autocomplete="address-level2"></div>
-        <div class="f full"><label for="message">Votre message <span style="text-transform:none;letter-spacing:0">(facultatif)</span></label><textarea id="message" name="message" placeholder="Ce que vous avez envie de me dire, même en quelques mots."></textarea></div>
-      </div>
-
-      <label class="consent">
-        <input type="checkbox" name="consentement" required>
-        <span>J’accepte que ces informations soient utilisées par Marie Mauny pour me recontacter. Elles ne sont ni revendues ni transmises à des tiers.</span>
-      </label>
-
-      <button class="cta submit" type="submit">Envoyer ma demande</button>
-      <p class="fstatus" id="formStatus" role="status" aria-live="polite"></p>
-      <p class="note">Réponse sous 24 h. Vos informations restent strictement confidentielles et ne servent qu’à vous recontacter.</p>
-    </form>
-
-    <div class="thanks" id="formThanks" hidden tabindex="-1">
-      <p class="script">Merci</p>
-      <p>Votre demande est bien arrivée. Je vous réponds sous 24 h.</p>
-    </div>
+    <p class="phone reveal">Ou par téléphone : <a href="tel:+33608005605">06 08 00 56 05</a></p>
   </div>
 </section>
 
@@ -741,9 +656,9 @@
     </a>
   </div>
   <div class="pay"><strong>Moyens de paiement :</strong> chèque ou espèces</div>
+  <div class="links"><a href="/confidentialite">Politique de confidentialité</a><a href="/mentions-legales">Mentions légales</a></div>
   <div class="legal">© <span id="yr"></span> Marie Mauny. Tous droits réservés.<br>
     Les séances proposées sont des soins de bien-être et de relaxation. Elles ne se substituent en aucun cas à un avis, un diagnostic ou un traitement médical.<br>
-    <!-- TODO : statut (auto-entrepreneur), adresse, mentions légales & politique de confidentialité -->
     SIRET : 130 932 726 00016
   </div>
 </footer>
@@ -764,56 +679,9 @@
   burger.addEventListener('click',function(){setMenu(!document.body.classList.contains('menu-open'))});
   menu.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
-  addEventListener('resize',function(){if(innerWidth>720)setMenu(false)});
+  addEventListener('resize',function(){if(innerWidth>960)setMenu(false)});
   // year
   document.getElementById('yr').textContent=new Date().getFullYear();
-  // formulaire → boîte mail de Marie via Web3Forms
-  // Clé publique par conception : elle ne permet que d'envoyer vers l'adresse qui l'a créée.
-  // Les destinataires se gèrent sur https://web3forms.com
-  var W3F_KEY='b901a616-eb08-4108-ad25-4f872d83bde6';
-  var form=document.getElementById('contactForm');
-  var thanks=document.getElementById('formThanks');
-  var statut=document.getElementById('formStatus');
-  var bouton=form.querySelector('.submit');
-  var boutonTexte=bouton.textContent;
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(!form.reportValidity())return;
-    var d=new FormData(form);
-    var besoins=d.getAll('besoin');
-    statut.textContent='';
-    bouton.disabled=true;
-    bouton.textContent='Envoi en cours…';
-    fetch('https://api.web3forms.com/submit',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({
-        access_key:W3F_KEY,
-        subject:'Demande de séance : '+d.get('prenom'),
-        from_name:'Site mariemauny.fr',
-        replyto:d.get('email'),
-        botcheck:d.get('botcheck')?true:false,
-        'Prénom':d.get('prenom'),
-        'Email':d.get('email'),
-        'Téléphone':d.get('tel'),
-        'Ville':d.get('ville'),
-        'Ce qui l’amène':besoins.length?'\n- '+besoins.join('\n- '):'(non précisé)',
-        'Message':d.get('message')||'(aucun)'
-      })
-    })
-    .then(function(r){return r.json()})
-    .then(function(data){
-      if(!data.success)throw new Error(data.message||'envoi refusé');
-      form.hidden=true;
-      thanks.hidden=false;
-      thanks.focus();
-    })
-    .catch(function(){
-      bouton.disabled=false;
-      bouton.textContent=boutonTexte;
-      statut.textContent='L’envoi n’a pas fonctionné. Réessayez dans un instant, ou écrivez directement à Marie.';
-    });
-  });
   // reveal on scroll
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
