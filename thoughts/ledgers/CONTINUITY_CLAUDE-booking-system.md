@@ -22,7 +22,7 @@ Source of truth for the flows: this file.
 - A booking is firm immediately ("confirmed"), no validation step by Marie.
 - Marie cancels alone, no automatic cancellation mail. Clients move or cancel by replying to the confirmation mail (Reply-To = Marie).
 - Time: recurring rules live in Europe/Paris wall-clock time and are converted to UTC instants when a concrete slot is created. Store instants in UTC. Display in Europe/Paris. Test across both DST changes.
-- Mail: Brevo transactional API. Account: "Marie Mauny Accompagnante" (free plan, 300/day). Sender today: the one validated in the account. Final sender `rdv@mariemauny.fr` after domain authentication (SPF, DKIM, DMARC) in Gandi LiveDNS.
+- Mail: Brevo transactional API. Account: "Marie Mauny Accompagnante" (free plan, 300/day). Sender today: the one validated in the account. Final sender `contact@mariemauny.fr` after domain authentication (SPF, DKIM, DMARC) in Gandi LiveDNS.
 - Mail failure never rolls back a booking. Record `mail_error`; the admin flags "mail not sent". No retry queue.
 - Reminder: a job every 15 min sends the reminder 48 h before, once (`reminder_sent_at`). Never send it if the booking was created less than 48 h before the appointment (set `reminder_skipped`).
 - Admin: single password (three words joined by dashes), only its hash is stored (env var), httpOnly session cookie, login rate limit.

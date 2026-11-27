@@ -36,7 +36,7 @@ export async function setup() {
   const clock = { ms: Date.parse(NOW), set(iso) { this.ms = Date.parse(iso); }, advance(ms) { this.ms += ms; } };
   const config = {
     brevoApiKey: 'test-brevo-key', brevoApiUrl: brevo.url,
-    mailFromEmail: 'rdv@example.test', mailFromName: 'Marie Mauny',
+    mailFromEmail: 'contact@example.test', mailFromName: 'Marie Mauny',
     marieEmail: 'marie@example.test', adminPasswordHash: PASSWORD_HASH,
     sessionSecret: 'test-secret', publicBaseUrl: 'https://site.example.test', production: false,
   };

@@ -4,7 +4,7 @@ import { setup, sql } from './helpers.js';
 import { bookingMails, reminderMail, contactMail, esc } from '../src/mail.js';
 import { parisToUtc } from '../src/rules.js';
 
-const config = { mailFromEmail: 'rdv@example.test', mailFromName: 'Marie Mauny', marieEmail: 'marie@example.test', publicBaseUrl: 'https://site.example.test' };
+const config = { mailFromEmail: 'contact@example.test', mailFromName: 'Marie Mauny', marieEmail: 'marie@example.test', publicBaseUrl: 'https://site.example.test' };
 const start = parisToUtc('2027-03-05', '09:30');
 const booking = {
   service: 'femme', start, end: new Date(+start + 90 * 60e3),
@@ -82,7 +82,7 @@ test('Brevo call: POST /smtp/email with api-key header and the documented body',
   assert.equal(first.method, 'POST');
   assert.equal(first.url, '/smtp/email');
   assert.equal(first.headers['api-key'], 'test-brevo-key');
-  assert.deepEqual(first.body.sender, { name: 'Marie Mauny', email: 'rdv@example.test' });
+  assert.deepEqual(first.body.sender, { name: 'Marie Mauny', email: 'contact@example.test' });
   assert.deepEqual(first.body.to, [{ email: 'marie@example.test' }]);
   assert.deepEqual(first.body.replyTo, { email: 'camille@example.test' });
   assert.match(first.body.htmlContent, /Nouveau/);
