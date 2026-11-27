@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Maquette : réservation en ligne, Marie Mauny</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Parisienne&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* Palette and base copied from ../index.html so the mockup stays visually identical to the site. */
+  :root{
+    --blush:#F7E4DE;
+    --blush-deep:#EED6CD;
+    --shell:#FFF8F5;
+    --terracotta:#AA4020;
+    --terracotta-soft:#C25636;
+    --taupe:#66412F;
+    --rose:#C0654A;
+    --rose-light:#DB9070;
+    --rose-pale:#B98479;
+    --ink:#452C1E;
+    --ink-soft:#66463A;
+    --terracotta-rgb:170,64,32;
+    --shell-rgb:255,248,245;
+    --card:var(--shell);
+  }
+  .tone-blush{background:var(--blush);--card:var(--shell)}
+  .tone-shell{background:var(--shell);--card:var(--blush)}
+  .tone-deep{background:var(--blush-deep);--card:var(--shell)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--blush);color:var(--ink);
+    font-family:'Jost',sans-serif;font-weight:300;font-size:17px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:64px;
+  }
+  p{text-wrap:pretty}
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;line-height:1.15;color:var(--ink)}
+  .script{font-family:'Parisienne',cursive;font-weight:400}
+  .eyebrow{font-weight:400;font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--terracotta)}
+  a{color:inherit}
+  button{font-family:inherit;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+  [hidden]{display:none!important}
+  svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+  /* ---------- buttons ---------- */
+  .cta{
+    display:inline-block;font-weight:400;font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--ink);text-decoration:none;padding:15px 38px;border:1px solid var(--terracotta);
+    border-radius:40px;background:none;cursor:pointer;transition:all .3s ease;
+  }
+  .cta.solid{background:var(--terracotta);color:var(--shell)}
+  .cta.small{padding:10px 22px;font-size:.72rem;letter-spacing:.2em}
+  .cta[disabled]{opacity:.4;cursor:not-allowed}
+  @media(hover:hover){
+    .cta:not([disabled]):hover{background:var(--terracotta);color:var(--shell)}
+    .cta.solid:not([disabled]):hover{background:var(--ink);border-color:var(--ink)}
+  }
+  .link{background:none;border:0;cursor:pointer;color:var(--terracotta);font-size:.9rem;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- site header (new: Instagram + Réserver in the top bar) ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;justify-content:space-between;align-items:center;gap:18px;
+    padding:12px 32px;background:rgba(var(--shell-rgb),.94);backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 rgba(var(--terracotta-rgb),.12);
+  }
+  .nav .brand{font-family:'Playfair Display',serif;font-size:1.05rem;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+  .nav nav{display:flex;gap:26px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+  .nav nav a{text-decoration:none;color:var(--ink-soft);cursor:pointer}
+  @media(hover:hover){.nav nav a:hover{color:var(--terracotta)}}
+  .nav .actions{display:flex;align-items:center;gap:14px}
+  .nav .insta{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;color:var(--terracotta);text-decoration:none}
+  .nav .insta svg{width:21px;height:21px}
+  @media(hover:hover){.nav .insta:hover{background:rgba(var(--terracotta-rgb),.1)}}
+  .burger{display:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;cursor:pointer;align-items:center;justify-content:center;position:relative;z-index:60}
+  .burger i{display:block;width:22px;height:1.5px;background:var(--ink);border-radius:2px;position:relative;transition:background .25s}
+  .burger i::before,.burger i::after{content:"";position:absolute;left:0;width:22px;height:1.5px;background:var(--ink);border-radius:2px;transition:transform .3s}
+  .burger i::before{top:-7px}.burger i::after{top:7px}
+  body.menu-open .burger i{background:transparent}
+  body.menu-open .burger i::before{transform:translateY(7px) rotate(45deg)}
+  body.menu-open .burger i::after{transform:translateY(-7px) rotate(-45deg)}
+  @media(max-width:960px){
+    .nav nav{
+      position:fixed;inset:0;flex-direction:column;justify-content:center;align-items:center;gap:34px;
+      background:rgba(var(--shell-rgb),.98);font-size:1.05rem;letter-spacing:.2em;
+      opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+    }
+    .nav nav a{color:var(--ink)}
+    body.menu-open .nav nav{opacity:1;visibility:visible}
+    .burger{display:flex}
+    header.nav{padding:10px 18px;gap:8px}
+    .nav .actions{gap:6px;position:relative;z-index:60}
+    .nav .brand{position:relative;z-index:60;font-size:1rem}
+  }
+  @media(max-width:380px){.nav .brand{font-size:.92rem}.nav .cta.small{padding:9px 14px;letter-spacing:.14em}}
+
+  /* ---------- screens ---------- */
+  .view{padding-top:68px;min-height:100vh}
+  .view.noheader{padding-top:0}
+  body.admin header.nav{display:none}
+
+  /* ---------- home mock ---------- */
+  .hero{text-align:center;padding:70px 0 70px}
+  .hero img{width:min(260px,60vw);height:auto}
+  .hero .welcome{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.4rem,3.2vw,2rem);line-height:1.4;max-width:26ch;margin:28px auto 0}
+  .hero .welcome .lead{font-style:normal;color:var(--terracotta)}
+  .hero .cta{margin-top:36px}
+  .placeholder-band{padding:70px 0;text-align:center;color:var(--taupe);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase}
+  .placeholder-band span{display:inline-block;padding:18px 30px;border:1px dashed rgba(var(--terracotta-rgb),.4);border-radius:14px}
+  .book-band{padding:96px 0;text-align:center}
+  .book-band h2{font-size:clamp(2rem,4.4vw,3rem);margin-top:16px}
+  .book-band h2 .script{color:var(--terracotta);font-size:1.2em}
+  .book-band p.intro{color:var(--ink-soft);max-width:46ch;margin:20px auto 0}
+  .book-band .row{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:38px}
+  .book-band .phone{margin-top:30px;font-size:.92rem;color:var(--ink-soft)}
+  .book-band .phone a{color:var(--terracotta);text-decoration:none;border-bottom:1px solid rgba(var(--terracotta-rgb),.4)}
+
+  /* ---------- booking (Calendly-like card) ---------- */
+  .book{padding:36px 0 90px}
+  .stepper{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:26px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+  .stepper span{padding:7px 14px;border-radius:30px;border:1px solid rgba(var(--terracotta-rgb),.22)}
+  .stepper span.on{background:var(--terracotta);border-color:var(--terracotta);color:var(--shell)}
+  .stepper span.done{background:rgba(var(--terracotta-rgb),.1);color:var(--terracotta)}
+  .bk{
+    max-width:1000px;margin:0 auto;display:grid;grid-template-columns:290px 1fr;
+    background:var(--shell);border:1px solid rgba(var(--terracotta-rgb),.16);border-radius:22px;
+    box-shadow:0 24px 60px rgba(122,52,28,.08);overflow:hidden;
+  }
+  .bk-side{background:var(--blush-deep);padding:34px 28px;display:flex;flex-direction:column;gap:18px}
+  .bk-side img{width:96px;height:auto}
+  .bk-side .who{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe)}
+  .bk-side h2{font-size:1.5rem;margin-top:-8px}
+  .bk-side .empty{color:var(--taupe);font-size:.92rem}
+  .bk-side ul{list-style:none;display:grid;gap:12px;font-size:.92rem;color:var(--ink-soft)}
+  .bk-side li{display:flex;gap:11px;align-items:flex-start;color:var(--ink-soft)}
+  .bk-side li svg{color:var(--terracotta);margin-top:3px}
+  .bk-side li strong{font-weight:400;color:var(--ink)}
+  .bk-main{padding:34px 36px 38px;min-width:0}
+  .bk-main h2{font-size:1.7rem}
+  .bk-main .sub{color:var(--ink-soft);margin-top:6px;font-size:.95rem}
+  .nav-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:30px;flex-wrap:wrap}
+  .back{background:none;border:0;cursor:pointer;color:var(--taupe);font-size:.9rem;letter-spacing:.04em}
+  @media(hover:hover){.back:hover{color:var(--terracotta)}}
+
+  /* step 1 : service cards */
+  .svcs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+  .svc{
+    text-align:left;background:var(--card);border:1px solid rgba(var(--terracotta-rgb),.24);border-radius:16px;
+    padding:20px 20px 18px;cursor:pointer;transition:border-color .2s,box-shadow .2s,background .2s;
+  }
+  @media(hover:hover){.svc:hover{border-color:var(--terracotta)}}
+  .svc[aria-pressed="true"]{border-color:var(--terracotta);box-shadow:0 0 0 1px var(--terracotta);background:#fff}
+  .svc .t{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--ink);line-height:1.25}
+  .svc .d{font-size:.86rem;color:var(--ink-soft);margin-top:6px;line-height:1.5}
+  .svc .m{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+  .svc .m b{font-family:'Playfair Display',serif;font-weight:400;font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--terracotta)}
+  .info{margin-top:26px;background:var(--blush);border-radius:16px;padding:22px 24px}
+  .info h3{font-size:1.1rem;margin-bottom:12px}
+  .info ul{list-style:none;display:grid;gap:10px;font-size:.92rem;color:var(--ink-soft)}
+  .info li{display:flex;gap:11px;align-items:flex-start}
+  .info li svg{color:var(--terracotta);margin-top:4px}
+  .info li strong{font-weight:400;color:var(--ink)}
+  .info .legal{margin-top:14px;font-size:.8rem;color:var(--taupe);font-style:italic}
+
+  /* step 2 : calendar + times */
+  .pick{display:grid;grid-template-columns:1fr;gap:26px;margin-top:22px}
+  .pick.has-date{grid-template-columns:minmax(0,1fr) 190px}
+  .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .cal-head .month{font-family:'Playfair Display',serif;font-size:1.2rem;text-transform:capitalize}
+  .cal-head button{width:38px;height:38px;border-radius:50%;border:0;background:none;cursor:pointer;color:var(--terracotta);font-size:1.3rem;line-height:1}
+  .cal-head button[disabled]{opacity:.25;cursor:default}
+  @media(hover:hover){.cal-head button:not([disabled]):hover{background:rgba(var(--terracotta-rgb),.1)}}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+  .cal .dow{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);padding-bottom:6px}
+  .cal .day{
+    /* fixed ratio, never capped in height: a cap turns the circles into ovals */
+    aspect-ratio:1;width:min(46px,100%);height:auto;margin:0 auto;border-radius:50%;border:0;background:none;
+    font-size:.95rem;color:#b9a39a;cursor:default;
+  }
+  .cal .day.avail{background:rgba(var(--terracotta-rgb),.12);color:var(--terracotta);font-weight:400;cursor:pointer}
+  @media(hover:hover){.cal .day.avail:hover{background:rgba(var(--terracotta-rgb),.24)}}
+  .cal .day.sel{background:var(--terracotta);color:var(--shell)}
+  .cal .day.today{box-shadow:inset 0 0 0 1px var(--rose-pale)}
+  .cal-note{margin-top:16px;font-size:.84rem;color:var(--taupe);display:flex;gap:9px;align-items:center}
+  .times h3{font-size:1.05rem;text-transform:capitalize;margin-bottom:12px}
+  .times .list{display:grid;gap:10px}
+  .times .tb{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;font-family:inherit;padding:13px 10px;border-radius:12px;border:1px solid var(--terracotta);background:none;color:var(--terracotta);font-weight:400;cursor:pointer;font-size:.98rem;transition:background .2s}
+  @media(hover:hover){.times .tb:hover{background:rgba(var(--terracotta-rgb),.1)}}
+  .times .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .times .pair .tb.on{background:var(--ink);border-color:var(--ink);color:var(--shell);cursor:default}
+  .times .pair .tb.go{background:var(--terracotta);color:var(--shell)}
+  .times .none{font-size:.9rem;color:var(--taupe)}
+  @media(max-width:860px){.pick.has-date{grid-template-columns:1fr}.times .list{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.times .pair{grid-column:span 2}}
+
+  /* step 3 : form */
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+  .f.full{grid-column:1/-1}
+  .f label{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);margin-bottom:8px}
+  .f input,.f textarea{
+    width:100%;font-family:'Jost',sans-serif;font-weight:300;font-size:1rem;color:var(--ink);background:#fff;
+    border:1px solid rgba(var(--terracotta-rgb),.34);border-radius:12px;padding:13px 15px;transition:border-color .2s;
+  }
+  .f input::placeholder,.f textarea::placeholder{color:var(--taupe);opacity:.7}
+  .f input:focus,.f textarea:focus{outline:none;border-color:var(--terracotta)}
+  .f textarea{min-height:110px;resize:vertical;line-height:1.6}
+  .consent{display:flex;gap:12px;align-items:flex-start;margin-top:22px;cursor:pointer;font-size:.86rem;color:var(--ink-soft);line-height:1.6}
+  .consent input{width:17px;height:17px;margin-top:4px;flex-shrink:0;accent-color:var(--terracotta)}
+  @media(max-width:600px){.fields{grid-template-columns:1fr}}
+
+  /* step 4 : recap */
+  .recap{margin-top:24px;background:var(--blush);border-radius:16px;padding:8px 24px}
+  .recap .r{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(var(--terracotta-rgb),.14);font-size:.95rem}
+  .recap .r:last-child{border-bottom:0}
+  .recap .r .k{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);padding-top:4px;flex-shrink:0}
+  .recap .r .v{text-align:right;color:var(--ink)}
+  .recap .r .v small{display:block;color:var(--ink-soft);font-size:.84rem}
+  .pay-note{margin-top:16px;display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid rgba(var(--terracotta-rgb),.2);border-radius:14px;padding:14px 18px;font-size:.92rem;color:var(--ink-soft)}
+  .pay-note svg{color:var(--terracotta);margin-top:4px}
+  .pay-note strong{font-weight:400;color:var(--ink)}
+
+  /* step 5 : done */
+  .done{text-align:center;padding:20px 0 6px}
+  .done .tick{width:60px;height:60px;border-radius:50%;background:var(--terracotta);color:var(--shell);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+  .done .tick svg{width:28px;height:28px;stroke-width:2}
+  .done .script{font-size:2.6rem;color:var(--terracotta);line-height:1.2}
+  .done .recap{text-align:left;max-width:460px;margin-left:auto;margin-right:auto}
+  .done p.lead{color:var(--ink-soft);max-width:44ch;margin:14px auto 0}
+  .done .row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+
+  @media(max-width:860px){
+    .bk{grid-template-columns:1fr}
+    .bk-side{padding:22px 24px;flex-direction:row;flex-wrap:wrap;gap:14px 24px;align-items:center}
+    .bk-side img{width:60px}
+    .bk-side h2{margin-top:0}
+    .bk-main{padding:26px 22px 30px}
+    .svcs{grid-template-columns:1fr}
+  }
+
+  /* ---------- contact page ---------- */
+  .contact-page{padding:40px 0 96px}
+  .contact-page .head{text-align:center;margin-bottom:40px}
+  .contact-page .head h1{font-size:clamp(2.2rem,4.6vw,3.2rem);margin-top:14px}
+  .contact-page .head h1 .script{color:var(--terracotta);font-size:1.2em}
+  .contact-page .head p{color:var(--ink-soft);max-width:46ch;margin:16px auto 0}
+  .contact-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:start}
+  .panel{background:var(--shell);border:1px solid rgba(var(--terracotta-rgb),.16);border-radius:22px;padding:32px 34px}
+  .coords-list{display:grid;gap:22px}
+  .coords-list .c .lab{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe)}
+  .coords-list .c .val{font-family:'Playfair Display',serif;font-size:1.2rem;margin-top:4px}
+  .coords-list .c a{text-decoration:none;border-bottom:1px solid rgba(var(--terracotta-rgb),.4)}
+  .coords-list .book-cta{background:var(--blush);border-radius:16px;padding:20px 22px}
+  .coords-list .book-cta p{font-size:.92rem;color:var(--ink-soft);margin-bottom:14px}
+  .thanks{text-align:center;padding:30px 0}
+  .thanks .script{font-size:2.4rem;color:var(--terracotta);line-height:1.2}
+  .thanks p+p{margin-top:12px;color:var(--ink-soft)}
+  @media(max-width:820px){.contact-grid{grid-template-columns:1fr}.panel{padding:26px 22px}}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:var(--shell);text-align:center;padding:50px 0}
+  footer .fb{font-family:'Playfair Display',serif;font-size:1.3rem}
+  footer .fs{font-family:'Parisienne',cursive;font-size:1.35rem;color:var(--rose-light)}
+  footer .line{margin-top:18px;font-size:.86rem;color:rgba(var(--shell-rgb),.82)}
+  footer .line strong{font-weight:400;color:var(--rose-light)}
+  footer .legal{margin-top:22px;font-size:.74rem;color:rgba(var(--shell-rgb),.62);padding:0 22px}
+
+  /* ---------- admin ---------- */
+  .adm-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 20px}
+  .adm-login .panel{width:min(400px,100%);text-align:center}
+  .adm-login img{width:84px;margin-bottom:10px}
+  .adm-login h1{font-size:1.6rem}
+  .adm-login p{color:var(--ink-soft);font-size:.92rem;margin:8px 0 22px}
+  .adm-login .f{text-align:left}
+  .adm-login .cta{margin-top:20px;width:100%}
+  .adm-section{margin-top:56px}
+  .adm-bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 32px;background:var(--shell);border-bottom:1px solid rgba(var(--terracotta-rgb),.14)}
+  .adm-bar .t{font-family:'Playfair Display',serif;font-size:1.15rem}
+  .adm-bar .t small{font-family:'Jost',sans-serif;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-left:10px}
+  .tabs{display:flex;gap:6px}
+  .tabs button{padding:9px 20px;border-radius:30px;border:1px solid transparent;background:none;cursor:pointer;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+  .tabs button.on{background:var(--terracotta);color:var(--shell)}
+  .adm-body{max-width:1180px;margin:0 auto;padding:28px 28px 80px}
+  .adm-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .adm-top h1{font-size:1.7rem}
+  .week-nav{display:flex;align-items:center;gap:8px}
+  .week-nav button{padding:9px 16px;border-radius:30px;border:1px solid rgba(var(--terracotta-rgb),.4);background:none;cursor:pointer;font-size:.82rem;color:var(--terracotta)}
+  .week-nav .lbl{font-size:.92rem;color:var(--ink-soft);min-width:170px;text-align:center}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.8rem;color:var(--ink-soft);margin-bottom:16px}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:14px;height:14px;border-radius:5px;display:inline-block}
+  .sw.free{border:1px solid var(--terracotta);background:#fff}
+  .sw.booked{background:var(--terracotta)}
+  .sw.blocked{background:repeating-linear-gradient(45deg,var(--blush-deep),var(--blush-deep) 3px,#e2c3b8 3px,#e2c3b8 6px)}
+  .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+  .dcol{background:var(--shell);border:1px solid rgba(var(--terracotta-rgb),.14);border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;gap:8px;min-height:230px}
+  .dcol.past{opacity:.5}
+  .dcol .dh{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+  .dcol .dh b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .dcol .closed{font-size:.82rem;color:var(--taupe);font-style:italic;margin-top:2px}
+  .chip{
+    display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;
+    padding:10px 11px;border-radius:11px;font-size:.88rem;cursor:pointer;text-align:left;
+    border:1px solid var(--terracotta);background:#fff;color:var(--terracotta);
+  }
+  .chip small{font-size:.7rem;letter-spacing:.06em;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip.booked{background:var(--terracotta);color:var(--shell)}
+  .chip.blocked{border-color:#d3b4a8;color:var(--taupe);background:repeating-linear-gradient(45deg,var(--blush-deep),var(--blush-deep) 4px,#e8cdc3 4px,#e8cdc3 8px)}
+  .chip > span:first-child{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;min-width:0}
+  .chip .tag{font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid currentColor;border-radius:10px;padding:0 6px;margin-top:3px;white-space:nowrap}
+  .chip .r{display:flex;align-items:center;gap:8px}
+  .chip .x{border:0;background:none;cursor:pointer;color:var(--taupe);font-size:1.1rem;line-height:1;padding:0 2px}
+  .tgl{position:relative;width:38px;height:22px;border-radius:22px;border:0;cursor:pointer;background:#cdb3a8;transition:background .2s;flex-shrink:0}
+  .tgl::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(69,44,30,.3)}
+  .tgl.on{background:var(--terracotta)}
+  .tgl.on::after{transform:translateX(16px)}
+  .tgl[disabled]{cursor:default}
+  .add-slot{margin-top:auto;padding:9px;border-radius:11px;border:1px dashed rgba(var(--terracotta-rgb),.5);background:none;cursor:pointer;color:var(--terracotta);font-size:.82rem}
+  @media(hover:hover){.add-slot:hover{background:rgba(var(--terracotta-rgb),.08)}.chip.booked:hover{box-shadow:0 0 0 1px var(--terracotta)}}
+  .weekly-rule{margin-top:22px;background:var(--shell);border:1px solid rgba(var(--terracotta-rgb),.14);border-radius:16px;padding:18px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.92rem;color:var(--ink-soft)}
+  .weekly-rule strong{font-weight:400;color:var(--ink)}
+  @media(max-width:980px){.week{grid-template-columns:1fr 1fr}.dcol{min-height:0}}
+  @media(max-width:560px){.week{grid-template-columns:1fr}.adm-body{padding:20px 16px 80px}.adm-bar{padding:12px 16px}}
+
+  .rdv{background:var(--shell);border:1px solid rgba(var(--terracotta-rgb),.14);border-radius:16px;padding:20px 24px;display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;margin-bottom:12px}
+  .rdv .when b{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:1.15rem;text-transform:capitalize}
+  .rdv .when span{font-size:.86rem;color:var(--ink-soft)}
+  .rdv .who b{font-weight:400;font-size:1.02rem}
+  .rdv .who div{font-size:.86rem;color:var(--ink-soft)}
+  .rdv .who a{color:var(--terracotta)}
+  .rdv .msg{margin-top:6px;font-style:italic}
+  .danger{border:1px solid #b5503a;color:#9c3b26;background:none;border-radius:30px;padding:9px 18px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+  @media(hover:hover){.danger:hover{background:#9c3b26;color:#fff}}
+  .empty-state{text-align:center;padding:50px 20px;color:var(--taupe);background:var(--shell);border-radius:16px}
+  @media(max-width:760px){.rdv{grid-template-columns:1fr}}
+
+  dialog{border:0;border-radius:20px;padding:28px 28px 24px;background:var(--shell);color:var(--ink);width:min(440px,92vw);box-shadow:0 30px 80px rgba(69,44,30,.35);margin:auto}
+  dialog::backdrop{background:rgba(69,44,30,.45)}
+  dialog h3{font-size:1.4rem;margin-bottom:6px}
+  dialog p{font-size:.92rem;color:var(--ink-soft)}
+  dialog .fields{grid-template-columns:1fr 1fr;margin-top:18px}
+  dialog .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:22px}
+
+  /* ---------- emails ---------- */
+  .mails{padding:36px 0 90px}
+  .mails .tabs{justify-content:center;margin-bottom:22px;flex-wrap:wrap}
+  .mails .tabs button{border-color:rgba(var(--terracotta-rgb),.3)}
+  .mailbox{max-width:640px;margin:0 auto;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(69,44,30,.12);overflow:hidden;border:1px solid rgba(var(--terracotta-rgb),.12)}
+  .mailhead{padding:16px 22px;background:#faf4f1;border-bottom:1px solid #eee0da;font-size:.82rem;color:var(--ink-soft);line-height:1.8}
+  .mailhead b{font-weight:400;color:var(--taupe);display:inline-block;width:70px}
+  .mailhead .subject{font-size:1rem;color:var(--ink);margin-top:6px}
+  .mailbody{background:var(--blush);padding:28px 20px}
+  .mailcard{background:var(--shell);border-radius:16px;padding:30px 30px 26px;max-width:520px;margin:0 auto}
+  .mailcard .logo{display:block;width:92px;margin:0 auto 16px}
+  .mailcard h2{font-size:1.5rem;text-align:center}
+  .mailcard h2 .script{color:var(--terracotta);font-size:1.3em}
+  .mailcard p{font-size:.95rem;color:var(--ink-soft);margin-top:14px}
+  .mailcard .box{margin-top:20px;background:var(--blush);border-radius:12px;padding:6px 18px}
+  .mailcard .box .r{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(var(--terracotta-rgb),.14);font-size:.9rem}
+  .mailcard .box .r:last-child{border-bottom:0}
+  .mailcard .box .k{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);padding-top:4px}
+  .mailcard .box .v{text-align:right;color:var(--ink)}
+  .mailcard .pay{margin-top:16px;background:#fff;border-radius:12px;padding:12px 16px;font-size:.9rem;color:var(--ink-soft)}
+  .mailcard .pay strong{font-weight:400;color:var(--ink)}
+  .mailcard .sign{font-family:'Parisienne',cursive;font-size:1.7rem;color:var(--terracotta);margin-top:18px}
+  .mailcard .fine{font-size:.76rem;color:var(--taupe);margin-top:18px;text-align:center}
+
+  /* ---------- review bar (mockup only) ---------- */
+  .review{position:fixed;left:0;right:0;bottom:0;z-index:100;background:var(--ink);color:var(--shell);display:flex;align-items:center;gap:12px;padding:10px 16px;overflow-x:auto;white-space:nowrap}
+  .review b{font-weight:400;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--rose-light);flex-shrink:0}
+  .review button{flex-shrink:0;border:1px solid rgba(var(--shell-rgb),.3);background:none;color:var(--shell);border-radius:30px;padding:6px 14px;font-size:.78rem;cursor:pointer}
+  .review button.on{background:var(--shell);color:var(--ink)}
+  .review .sep{width:1px;height:20px;background:rgba(var(--shell-rgb),.25);flex-shrink:0}
+  .review .mobile-toggle{position:sticky;right:0;margin-left:auto;background:var(--ink);box-shadow:-14px 0 12px var(--ink)}
+  .review .mobile-toggle.on{background:var(--shell);color:var(--ink)}
+  #phone{position:fixed;inset:0 0 52px 0;z-index:90;background:rgba(69,44,30,.92);display:flex;align-items:center;justify-content:center;padding:14px}
+  #phone iframe{width:390px;max-width:100%;height:min(844px,100%);border:0;border-radius:36px;background:var(--shell);box-shadow:0 0 0 10px #1c110b,0 30px 80px rgba(0,0,0,.5)}
+  /* inside the phone frame: no debug bar, the outer bar drives navigation */
+  body.embed .review{display:none}
+  body.embed{padding-bottom:0}
+  :focus-visible{outline:2px solid var(--terracotta);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<!-- ============ SITE HEADER: brand, menu, Instagram, Réserver ============ -->
+<header class="nav" id="nav">
+  <a class="brand" data-go="home" href="#">Marie&nbsp;Mauny</a>
+  <nav id="menu">
+    <a data-go="home">À propos</a>
+    <a data-go="home">Femme</a>
+    <a data-go="home">Jeune maman</a>
+    <a data-go="home">Enfant</a>
+    <a data-go="home">Première fois</a>
+    <a data-go="contact">Contact</a>
+  </nav>
+  <div class="actions">
+    <a class="insta" href="https://www.instagram.com/mariemauny_accompagnante/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a class="cta solid small" data-go="book-1" href="#">Réserver</a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><i></i></button>
+  </div>
+</header>
+
+<!-- ============ HOME (what changes) ============ -->
+<main class="view" id="v-home" data-view>
+  <section class="hero tone-blush">
+    <img src="../logo.png" alt="Marie Mauny, accompagnante émotionnelle et énergétique">
+    <p class="welcome">Un moment pour vous, <span class="lead">tout en douceur.</span></p>
+    <a class="cta solid" data-go="book-1" href="#">Réserver</a>
+  </section>
+  <div class="placeholder-band tone-shell"><span>Sections existantes inchangées</span></div>
+  <section class="book-band tone-blush">
+    <div class="wrap">
+      <span class="eyebrow">Rendez-vous</span>
+      <h2>Offrez-vous un <span class="script">temps pour vous</span></h2>
+      <p class="intro">Choisissez votre séance et le créneau qui vous convient, vendredi ou samedi. Vous recevez la confirmation par mail.</p>
+      <div class="row">
+        <a class="cta solid" data-go="book-1" href="#">Réserver un rendez-vous</a>
+        <a class="cta" data-go="contact" href="#">Envoyer un message</a>
+      </div>
+      <p class="phone">Ou par téléphone : <a href="tel:+33608005605">06 08 00 56 05</a></p>
+    </div>
+  </section>
+  <div class="footer-slot"></div>
+</main>
+
+<!-- ============ BOOKING ============ -->
+<main class="view" id="v-book" data-view hidden>
+  <div class="book wrap">
+    <div class="stepper" id="stepper" aria-label="Progression"></div>
+    <div class="bk">
+      <aside class="bk-side" id="bkSide"></aside>
+      <section class="bk-main">
+
+        <div data-step="1">
+          <h2>Choisissez votre séance</h2>
+          <p class="sub">La durée et le tarif sont indiqués pour chaque séance.</p>
+          <div class="svcs" id="svcs"></div>
+          <div class="info">
+            <h3>Avant de réserver</h3>
+            <ul>
+              <li><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><strong>Lieu :</strong> La Bruffière. L'adresse exacte vous est envoyée dans le mail de confirmation.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><strong>Règlement :</strong> en fin de séance, par chèque ou en espèces. Pas de paiement en ligne.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span><strong>Déplacer ou annuler :</strong> répondez simplement au mail de confirmation.</span></li>
+            </ul>
+            <p class="legal">Ces séances sont des soins de bien-être et de relaxation. Elles ne se substituent en aucun cas à un avis ou à un traitement médical.</p>
+          </div>
+          <div class="nav-row"><span></span><button class="cta solid" id="to2" disabled>Choisir une date</button></div>
+        </div>
+
+        <div data-step="2" hidden>
+          <h2>Choisissez une date</h2>
+          <p class="sub">Fuseau horaire : heure de Paris. Réservation possible de 48 h à 6 mois à l'avance.</p>
+          <div class="pick" id="pick">
+            <div>
+              <div class="cal-head"><button id="prevM" aria-label="Mois précédent">&#8249;</button><span class="month" id="monthLbl"></span><button id="nextM" aria-label="Mois suivant">&#8250;</button></div>
+              <div class="cal" id="cal"></div>
+              <div class="cal-note"><span class="sw" style="background:rgba(var(--terracotta-rgb),.12)"></span>Jours avec des créneaux disponibles</div>
+            </div>
+            <div class="times" id="times" hidden></div>
+          </div>
+          <div class="nav-row"><button class="back" data-go="book-1">&larr; Changer de séance</button><span></span></div>
+        </div>
+
+        <div data-step="3" hidden>
+          <h2>Vos coordonnées</h2>
+          <p class="sub">Pour vous envoyer la confirmation et le rappel.</p>
+          <form id="detailsForm" novalidate>
+            <div class="fields">
+              <div class="f"><label for="prenom">Prénom</label><input id="prenom" name="prenom" required autocomplete="given-name"></div>
+              <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+              <div class="f"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" required autocomplete="tel"></div>
+              <div class="f"><label for="ville">Ville</label><input id="ville" name="ville" required autocomplete="address-level2"></div>
+              <div class="f full"><label for="message">Un mot pour Marie <span style="text-transform:none;letter-spacing:0">(facultatif)</span></label><textarea id="message" name="message" placeholder="Ce que vous avez envie de me dire, même en quelques mots."></textarea></div>
+            </div>
+            <label class="consent"><input type="checkbox" name="consent" required><span>J'accepte que ces informations soient utilisées par Marie Mauny pour gérer mon rendez-vous. Elles ne sont ni revendues ni transmises à des tiers.</span></label>
+            <div class="nav-row"><button type="button" class="back" data-go="book-2">&larr; Changer de date</button><button class="cta solid" type="submit">Voir le récapitulatif</button></div>
+          </form>
+        </div>
+
+        <div data-step="4" hidden>
+          <h2>Récapitulatif</h2>
+          <p class="sub">Vérifiez avant de confirmer. Le créneau est réservé dès la confirmation.</p>
+          <div class="recap" id="recap"></div>
+          <div class="pay-note"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><strong>Règlement en fin de séance, par chèque ou en espèces.</strong> Pensez à prévoir l'appoint si possible.</span></div>
+          <div class="nav-row"><button class="back" data-go="book-3">&larr; Modifier mes informations</button><button class="cta solid" id="confirmBtn">Confirmer le rendez-vous</button></div>
+        </div>
+
+        <div data-step="5" hidden>
+          <div class="done">
+            <div class="tick"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+            <p class="script">Rendez-vous confirmé</p>
+            <p class="lead" id="doneLead"></p>
+            <div class="recap" id="doneRecap"></div>
+            <div class="row"><a class="cta" data-go="home" href="#">Retour au site</a><button class="link" data-go="mails">Voir le mail reçu</button></div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+  <div class="footer-slot"></div>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<main class="view" id="v-contact" data-view hidden>
+  <section class="contact-page tone-blush">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Contact</span>
+        <h1>Écrivez-<span class="script">moi</span></h1>
+        <p>Une question avant de réserver ? Dites-moi simplement ce dont vous avez besoin, je vous réponds sous 24 h.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="panel" id="contactPanel">
+          <form id="contactForm" novalidate>
+            <div class="fields" style="margin-top:0">
+              <div class="f"><label for="c-prenom">Prénom</label><input id="c-prenom" required autocomplete="given-name"></div>
+              <div class="f"><label for="c-email">Email</label><input id="c-email" type="email" required autocomplete="email"></div>
+              <div class="f full"><label for="c-tel">Téléphone <span style="text-transform:none;letter-spacing:0">(facultatif)</span></label><input id="c-tel" type="tel" autocomplete="tel"></div>
+              <div class="f full"><label for="c-msg">Votre message</label><textarea id="c-msg" required style="min-height:150px"></textarea></div>
+            </div>
+            <label class="consent"><input type="checkbox" required><span>J'accepte que ces informations soient utilisées par Marie Mauny pour me recontacter. Elles ne sont ni revendues ni transmises à des tiers.</span></label>
+            <div class="nav-row"><span></span><button class="cta solid" type="submit">Envoyer le message</button></div>
+          </form>
+          <div class="thanks" id="contactThanks" hidden>
+            <p class="script">Merci</p>
+            <p>Votre message est bien arrivé. Je vous réponds sous 24 h.</p>
+          </div>
+        </div>
+        <div class="panel coords-list">
+          <div class="c"><div class="lab">Téléphone</div><div class="val"><a href="tel:+33608005605">06 08 00 56 05</a></div></div>
+          <div class="c"><div class="lab">Instagram</div><div class="val"><a href="https://www.instagram.com/mariemauny_accompagnante/" target="_blank" rel="noopener">mariemauny_accompagnante</a></div></div>
+          <div class="c"><div class="lab">Lieu</div><div class="val">La Bruffière</div></div>
+          <div class="book-cta"><p>Vous savez déjà ce qu'il vous faut ? Réservez directement votre créneau.</p><a class="cta solid small" data-go="book-1" href="#">Réserver</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="footer-slot"></div>
+</main>
+
+<!-- ============ ADMIN: login ============ -->
+<main class="view noheader" id="v-login" data-view hidden>
+  <div class="adm-login tone-blush">
+    <div class="panel">
+      <img src="../logo.png" alt="">
+      <h1>Espace Marie</h1>
+      <p>Connectez-vous pour gérer vos disponibilités et vos rendez-vous.</p>
+      <form id="loginForm">
+        <div class="f"><label for="pwd">Mot de passe</label><input id="pwd" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+        <button class="cta solid" type="submit">Se connecter</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- ============ ADMIN: agenda + appointments ============ -->
+<main class="view noheader" id="v-admin" data-view hidden>
+  <div class="adm-bar">
+    <span class="t">Espace Marie<small>Administration</small></span>
+    <div class="tabs" id="admTabs">
+      <button data-go="rdvs">Rendez-vous</button>
+      <button data-go="agenda">Agenda</button>
+    </div>
+    <button class="link" data-go="login">Se déconnecter</button>
+  </div>
+  <div class="adm-body">
+    <div id="adm-rdvs">
+      <div class="adm-top"><h1>Rendez-vous à venir</h1></div>
+      <div id="rdvList"></div>
+    </div>
+    <div id="adm-agenda" class="adm-section">
+      <div class="adm-top">
+        <h1>Agenda</h1>
+        <div class="week-nav">
+          <button id="wPrev">&larr;</button>
+          <span class="lbl" id="wLbl"></span>
+          <button id="wNext">&rarr;</button>
+          <button id="wToday">Aujourd'hui</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="sw free"></i>Disponible (interrupteur pour bloquer)</span>
+        <span><i class="sw booked"></i>Réservé</span>
+        <span><i class="sw blocked"></i>Bloqué (masqué pour les clientes)</span>
+      </div>
+      <div class="week" id="week"></div>
+      <div class="weekly-rule">
+        <span><strong>Semaine type :</strong> chaque vendredi et samedi à 9h30, 14h30 et 17h30. Les autres jours s'ouvrent au cas par cas avec « Ajouter un horaire ».</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ EMAILS ============ -->
+<main class="view" id="v-mails" data-view hidden>
+  <div class="mails wrap">
+    <div class="tabs" id="mailTabs">
+      <button data-mail="marie">Pour Marie : nouvelle réservation</button>
+      <button data-mail="confirm">Pour la cliente : confirmation</button>
+      <button data-mail="reminder">Pour la cliente : rappel 48 h</button>
+    </div>
+    <div class="mailbox" id="mailbox"></div>
+  </div>
+</main>
+
+<dialog id="dlg"></dialog>
+
+<template id="footerTpl">
+  <footer>
+    <div class="fb">Marie Mauny</div>
+    <div class="fs">accompagnante émotionnelle & énergétique</div>
+    <div class="line">06 08 00 56 05 · La Bruffière · @mariemauny_accompagnante</div>
+    <div class="line"><strong>Moyens de paiement :</strong> chèque ou espèces</div>
+    <div class="legal">Les séances proposées sont des soins de bien-être et de relaxation. Elles ne se substituent en aucun cas à un avis, un diagnostic ou un traitement médical.<br>SIRET : 130 932 726 00016</div>
+  </footer>
+</template>
+
+<!-- mockup navigation, not part of the final site -->
+<div class="review" id="review"><b>Maquette</b></div>
+<div id="phone" hidden><iframe id="phoneFrame" title="Aperçu mobile"></iframe></div>
+
+<script>
+/* ===================== data ===================== */
+const SERVICES = [
+  {id:'femme',  name:'Séance pour les femmes',  desc:'Écoute, soutien et massage bien-être. Une séance sur mesure, à votre rythme.', min:90, price:75},
+  {id:'maman',  name:'Séance jeune maman',      desc:'Massage prénatal ou accompagnement postnatal.',                                min:90, price:75},
+  {id:'enfant', name:'Séance pour les enfants', desc:'Apaiser les émotions, favoriser un sommeil plus serein.',                      min:60, price:50},
+  {id:'bebe',   name:'Atelier massage bébé',    desc:'Atelier individuel, dès 2 mois.',                                              min:60, price:60}
+];
+const RECURRING = {5:['09:30','14:30','17:30'], 6:['09:30','14:30','17:30']}; // Friday, Saturday
+const MAX_MONTHS = 6;
+
+/* ===================== date helpers ===================== */
+const pad = n => String(n).padStart(2,'0');
+const keyOf = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fromKey = k => { const [y,m,d]=k.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+const startOfDay = d => new Date(d.getFullYear(),d.getMonth(),d.getDate());
+const TODAY = startOfDay(new Date());
+const MIN_DATE = addDays(TODAY,2); // 48 h notice: tomorrow is not bookable
+const MAX_DATE = (()=>{ const x=new Date(TODAY); x.setMonth(x.getMonth()+MAX_MONTHS); return x; })();
+const fmtTime = t => { const [h,m]=t.split(':'); return h.replace(/^0/,'')+'h'+m; };
+const addMin = (t,min) => { const [h,m]=t.split(':').map(Number); const s=h*60+m+min; return pad(Math.floor(s/60))+':'+pad(s%60); };
+const fmtDay = (d,year) => d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',...(year?{year:'numeric'}:{})});
+const fmtShort = d => d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const svcById = id => SERVICES.find(s=>s.id===id);
+function nextDow(dow,n=0){ let d=new Date(MIN_DATE); while(d.getDay()!==dow) d=addDays(d,1); return addDays(d,7*n); }
+
+/* ===================== shared availability state (booking and admin read the same data) ===================== */
+const store = {extra:{}, blocked:new Set(), booked:{}};
+function slotsFor(day){
+  const k=keyOf(day);
+  const set=new Set([...(RECURRING[day.getDay()]||[]), ...(store.extra[k]||[])]);
+  return [...set].sort();
+}
+const slotKey = (day,t) => keyOf(day)+' '+t;
+function statusOf(day,t){
+  const k=slotKey(day,t);
+  if(store.booked[k]) return 'booked';
+  if(store.blocked.has(k)) return 'blocked';
+  return 'free';
+}
+const freeSlots = day => slotsFor(day).filter(t=>statusOf(day,t)==='free');
+const dayAvailable = day => day>=MIN_DATE && day<=MAX_DATE && freeSlots(day).length>0;
+
+/* demo seed */
+(function seed(){
+  const sat=nextDow(6,0), fri=nextDow(5,1), wed=nextDow(3,0);
+  store.booked[slotKey(sat,'09:30')]={service:'femme',prenom:'Camille',email:'camille@example.com',tel:'06 12 34 56 78',ville:'La Bruffière',message:'Je suis très fatiguée en ce moment.'};
+  store.booked[slotKey(fri,'14:30')]={service:'bebe',prenom:'Sophie',email:'sophie@example.com',tel:'06 98 76 54 32',ville:'Montaigu',message:''};
+  store.extra[keyOf(wed)]=['10:00','14:30'];
+  store.blocked.add(slotKey(nextDow(6,1),'17:30'));
+})();
+
+/* ===================== booking state ===================== */
+const B = {service:null, date:null, time:null, month:null, details:null, confirmed:null};
+const DEMO_DETAILS = {prenom:'Camille',email:'camille@example.com',tel:'06 12 34 56 78',ville:'La Bruffière',message:'Je suis très fatiguée en ce moment.'};
+function ensureDefaults(upTo){
+  if(upTo>=2 && !B.service) B.service='femme';
+  if(upTo>=3 && !B.time){
+    let d=new Date(MIN_DATE); while(!dayAvailable(d)) d=addDays(d,1);
+    B.date=keyOf(d); B.time=freeSlots(d)[0];
+  }
+  if(upTo>=4 && !B.details) B.details={...DEMO_DETAILS};
+  if(upTo>=5 && !B.confirmed) B.confirmed=true;
+}
+
+/* ===================== rendering: booking ===================== */
+const $ = (s,r=document) => r.querySelector(s);
+const $$ = (s,r=document) => [...r.querySelectorAll(s)];
+const ICON = {
+  pin:'<svg class="i" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  clock:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  cal:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  pay:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>'
+};
+
+function renderStepper(step){
+  const labels=['Séance','Date','Coordonnées','Confirmation'];
+  $('#stepper').innerHTML = labels.map((l,i)=>{
+    const n=i+1, cls = step===5 ? 'done' : n===step ? 'on' : n<step ? 'done' : '';
+    return `<span class="${cls}">${n}. ${l}</span>`;
+  }).join('');
+}
+
+function renderSide(){
+  const s=B.service?svcById(B.service):null;
+  const rows=[];
+  if(s){
+    rows.push(`<li>${ICON.clock}<span><strong>${s.min===90?'1h30':'1h'}</strong></span></li>`);
+    rows.push(`<li>${ICON.pay}<span><strong>${s.price} €</strong><br>chèque ou espèces, en fin de séance</span></li>`);
+  }
+  if(B.date&&B.time){
+    const d=fromKey(B.date);
+    rows.push(`<li>${ICON.cal}<span><strong>${fmtTime(B.time)} à ${fmtTime(addMin(B.time,s.min))}</strong><br>${fmtDay(d,true)}</span></li>`);
+  }
+  rows.push(`<li>${ICON.pin}<span>La Bruffière</span></li>`);
+  $('#bkSide').innerHTML = `
+    <img src="../logo.png" alt="">
+    <div class="who">Marie Mauny</div>
+    <h2>${s?s.name:'Prendre rendez-vous'}</h2>
+    ${s?'':'<p class="empty">Choisissez une séance pour commencer.</p>'}
+    <ul>${rows.join('')}</ul>`;
+}
+
+function renderServices(){
+  $('#svcs').innerHTML = SERVICES.map(s=>`
+    <button class="svc" data-svc="${s.id}" aria-pressed="${B.service===s.id}">
+      <div class="t">${s.name}</div>
+      <div class="d">${s.desc}</div>
+      <div class="m"><span>${s.min===90?'1h30':'1h'}</span><b>${s.price} €</b></div>
+    </button>`).join('');
+  $('#to2').disabled=!B.service;
+}
+
+function renderCal(){
+  const m=B.month;
+  const first=new Date(m.getFullYear(),m.getMonth(),1);
+  const offset=(first.getDay()+6)%7;
+  const dim=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+  $('#monthLbl').textContent=first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  let html=['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<offset;i++) html+='<div></div>';
+  for(let n=1;n<=dim;n++){
+    const d=new Date(m.getFullYear(),m.getMonth(),n), k=keyOf(d), av=dayAvailable(d);
+    const cls=['day',av?'avail':'',B.date===k?'sel':'',keyOf(d)===keyOf(TODAY)?'today':''].join(' ');
+    html+=`<button class="${cls}" ${av?`data-day="${k}"`:'disabled'} aria-label="${fmtDay(d)}">${n}</button>`;
+  }
+  $('#cal').innerHTML=html;
+  const curM=new Date(TODAY.getFullYear(),TODAY.getMonth(),1), maxM=new Date(MAX_DATE.getFullYear(),MAX_DATE.getMonth(),1);
+  $('#prevM').disabled=m<=curM; $('#nextM').disabled=m>=maxM;
+}
+
+function renderTimes(){
+  const box=$('#times'), pick=$('#pick');
+  if(!B.date){ box.hidden=true; pick.classList.remove('has-date'); return; }
+  const d=fromKey(B.date), s=svcById(B.service||'femme');
+  box.hidden=false; pick.classList.add('has-date');
+  box.innerHTML=`<h3>${fmtDay(d)}</h3><div class="list">`+freeSlots(d).map(t=>
+    B.time===t
+      ? `<div class="pair"><span class="tb on">${fmtTime(t)}</span><button class="tb go" id="to3">Suivant</button></div>`
+      : `<button class="tb" data-time="${t}">${fmtTime(t)}</button>`).join('')+`</div>`;
+}
+
+function recapRows(){
+  const s=svcById(B.service), d=fromKey(B.date), x=B.details;
+  return `
+    <div class="r"><span class="k">Séance</span><span class="v">${s.name}<small>${s.min===90?'1h30':'1h'}, ${s.price} €</small></span></div>
+    <div class="r"><span class="k">Date</span><span class="v">${fmtDay(d,true)}<small>${fmtTime(B.time)} à ${fmtTime(addMin(B.time,s.min))}</small></span></div>
+    <div class="r"><span class="k">Lieu</span><span class="v">La Bruffière</span></div>
+    <div class="r"><span class="k">Règlement</span><span class="v">Chèque ou espèces<small>en fin de séance</small></span></div>
+    <div class="r"><span class="k">Vous</span><span class="v">${x.prenom}<small>${x.email} · ${x.tel}</small></span></div>`;
+}
+
+function showStep(n){
+  ensureDefaults(n);
+  $$('[data-step]').forEach(el=>el.hidden = Number(el.dataset.step)!==n);
+  renderStepper(n); renderSide();
+  if(n===1) renderServices();
+  if(n===2){
+    // pre-select the nearest available day so the times column is visible straight away
+    if(!B.date){
+      let d=new Date(MIN_DATE); while(d<=MAX_DATE && !dayAvailable(d)) d=addDays(d,1);
+      if(d<=MAX_DATE){ B.date=keyOf(d); B.time=null; B.month=new Date(d.getFullYear(),d.getMonth(),1); }
+    }
+    if(!B.month){ B.month=new Date(MIN_DATE.getFullYear(),MIN_DATE.getMonth(),1); }
+    renderCal(); renderTimes();
+  }
+  if(n===3 && B.details){ const f=$('#detailsForm'); for(const k of ['prenom','email','tel','ville','message']) f.elements[k].value=B.details[k]||''; }
+  if(n===4) $('#recap').innerHTML=recapRows();
+  if(n===5){
+    $('#doneLead').textContent=`Un mail de confirmation a été envoyé à ${B.details.email}. Un rappel vous sera envoyé 48 h avant.`;
+    $('#doneRecap').innerHTML=recapRows();
+  }
+}
+
+/* ===================== rendering: admin ===================== */
+let weekStart = (()=>{ const d=new Date(TODAY); d.setDate(d.getDate()-((d.getDay()+6)%7)); return d; })();
+
+function renderAgenda(){
+  $('#wLbl').textContent=`${fmtShort(weekStart)} au ${fmtShort(addDays(weekStart,6))}`;
+  let html='';
+  for(let i=0;i<7;i++){
+    const d=addDays(weekStart,i), past=d<TODAY, slots=slotsFor(d);
+    html+=`<div class="dcol ${past?'past':''}"><div class="dh">${d.toLocaleDateString('fr-FR',{weekday:'short'})}<b>${d.getDate()} ${d.toLocaleDateString('fr-FR',{month:'short'})}</b></div>`;
+    if(!slots.length) html+='<div class="closed">Fermé</div>';
+    for(const t of slots){
+      const st=statusOf(d,t), bk=store.booked[slotKey(d,t)], isExtra=(store.extra[keyOf(d)]||[]).includes(t);
+      const tag=isExtra?'<span class="tag">ponctuel</span>':'';
+      if(st==='booked'){
+        html+=`<button class="chip booked" ${past?'disabled':''} data-slot="${keyOf(d)}|${t}"><span>${fmtTime(t)}${tag}</span><small>${bk.prenom}</small></button>`;
+      } else {
+        // one-click switch: on = open to clients, off = blocked
+        const on=st==='free', del=isExtra&&on&&!past?`<button class="x" data-delslot="${keyOf(d)}|${t}" aria-label="Supprimer ce créneau ponctuel">&times;</button>`:'';
+        html+=`<div class="chip ${st}"><span>${fmtTime(t)}${tag}</span><span class="r">${del}<button class="tgl ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${on?'Bloquer':'Débloquer'} ${fmtTime(t)}" ${past?'disabled':''} data-toggle="${keyOf(d)}|${t}"></button></span></div>`;
+      }
+    }
+    if(!past) html+=`<button class="add-slot" data-add="${keyOf(d)}">+ Ajouter un horaire</button>`;
+    html+='</div>';
+  }
+  $('#week').innerHTML=html;
+}
+
+function upcoming(){
+  return Object.entries(store.booked).map(([k,v])=>{ const [dk,t]=k.split(' '); return {dk,t,...v}; }).sort((a,b)=>(a.dk+a.t).localeCompare(b.dk+b.t));
+}
+function renderRdvs(){
+  const list=upcoming();
+  $('#rdvList').innerHTML = list.length ? list.map(r=>{
+    const s=svcById(r.service), d=fromKey(r.dk);
+    return `<div class="rdv">
+      <div class="when"><b>${fmtDay(d)}</b><span>${fmtTime(r.t)} à ${fmtTime(addMin(r.t,s.min))}</span></div>
+      <div class="who"><b>${r.prenom}</b> · ${s.name} · ${s.price} €
+        <div><a href="tel:${r.tel.replace(/\s/g,'')}">${r.tel}</a> · <a href="mailto:${r.email}">${r.email}</a> · ${r.ville}</div>
+        ${r.message?`<div class="msg">« ${r.message} »</div>`:''}</div>
+      <button class="danger" data-cancel="${r.dk}|${r.t}">Annuler</button></div>`;
+  }).join('') : '<div class="empty-state">Aucun rendez-vous à venir.</div>';
+}
+
+/* dialog */
+function openDlg(html,actions){
+  const dlg=$('#dlg');
+  dlg.innerHTML=html+`<div class="acts">${actions.map((a,i)=>`<button class="${a.cls||'cta small'}" data-act="${i}">${a.label}</button>`).join('')}</div>`;
+  dlg.onclick=e=>{ const b=e.target.closest('[data-act]'); if(!b) return; const a=actions[b.dataset.act]; if(a.fn) a.fn(); dlg.close(); };
+  dlg.showModal();
+}
+function slotDialog(dk,t){
+  const d=fromKey(dk), st=statusOf(d,t), k=slotKey(d,t), isExtra=(store.extra[dk]||[]).includes(t);
+  const title=`<h3>${fmtDay(d)}, ${fmtTime(t)}</h3>`;
+  if(st==='booked'){
+    const r=store.booked[k], s=svcById(r.service);
+    openDlg(title+`<p>${s.name} · ${s.price} €<br>${r.prenom}, ${r.tel}<br>${r.email}${r.message?`<br><em>« ${r.message} »</em>`:''}</p>`,
+      [{label:'Fermer'},{label:'Annuler le rendez-vous',cls:'danger',fn:()=>cancelBooking(dk,t)}]);
+  } else if(st==='blocked'){
+    openDlg(title+'<p>Ce créneau est masqué pour les clientes.</p>',[{label:'Fermer'},{label:'Débloquer',fn:()=>{store.blocked.delete(k);renderAgenda();}}]);
+  } else {
+    const acts=[{label:'Fermer'}];
+    if(isExtra) acts.push({label:'Supprimer ce créneau',cls:'danger',fn:()=>{store.extra[dk]=store.extra[dk].filter(x=>x!==t);renderAgenda();}});
+    acts.push({label:'Bloquer ce créneau',fn:()=>{store.blocked.add(k);renderAgenda();}});
+    openDlg(title+'<p>Ce créneau est disponible. Bloquez-le pour le masquer aux clientes.</p>',acts);
+  }
+}
+function cancelBooking(dk,t){
+  const k=dk+' '+t;
+  openDlg(`<h3>Annuler ce rendez-vous ?</h3><p>Le créneau redevient disponible. Prévenez ${store.booked[k].prenom} vous-même (aucun mail automatique).</p>`,
+    [{label:'Garder'},{label:'Oui, annuler',cls:'danger',fn:()=>{delete store.booked[k];renderAgenda();renderRdvs();}}]);
+}
+function addDialog(dk){
+  const d=fromKey(dk);
+  openDlg(`<h3>Ajouter un horaire</h3><p>Ouvrez un créneau ponctuel, à l'heure de votre choix. Il apparaîtra tout de suite dans le calendrier de réservation.</p>
+    <div class="fields"><div class="f"><label>Jour</label><input type="date" id="addDate" value="${dk}" min="${keyOf(TODAY)}"></div>
+    <div class="f"><label>Heure</label><input type="time" id="addTime" value="09:00" step="900"></div></div>`,
+    [{label:'Fermer'},{label:'Ajouter',fn:()=>{
+      const dd=$('#addDate').value, tt=$('#addTime').value; if(!dd||!tt) return;
+      (store.extra[dd]=store.extra[dd]||[]).push(tt); renderAgenda();
+    }}]);
+}
+
+/* ===================== rendering: emails ===================== */
+function mailCtx(){ ensureDefaults(4); const s=svcById(B.service), d=fromKey(B.date), x=B.details; return {s,d,x,start:fmtTime(B.time),end:fmtTime(addMin(B.time,s.min))}; }
+const MAILS = {
+  marie(){ const {s,d,x,start,end}=mailCtx();
+    return {from:'Site mariemauny.fr', to:'Marie', subject:`Nouveau rendez-vous : ${x.prenom}, ${fmtDay(d)} à ${start}`,
+    body:`<h2>Nouveau <span class="script">rendez-vous</span></h2>
+      <p>${x.prenom} vient de réserver sur le site. Le créneau est déjà bloqué dans votre agenda.</p>
+      <div class="box">
+        <div class="r"><span class="k">Séance</span><span class="v">${s.name}, ${s.price} €</span></div>
+        <div class="r"><span class="k">Quand</span><span class="v">${fmtDay(d,true)}<br>${start} à ${end}</span></div>
+        <div class="r"><span class="k">Prénom</span><span class="v">${x.prenom}</span></div>
+        <div class="r"><span class="k">Email</span><span class="v">${x.email}</span></div>
+        <div class="r"><span class="k">Téléphone</span><span class="v">${x.tel}</span></div>
+        <div class="r"><span class="k">Ville</span><span class="v">${x.ville}</span></div>
+        <div class="r"><span class="k">Message</span><span class="v">${x.message||'(aucun)'}</span></div>
+      </div>
+      <p class="fine">Pour annuler ou déplacer : espace Marie, onglet Rendez-vous. En répondant à ce mail, vous écrivez directement à ${x.prenom}.</p>`}; },
+  confirm(){ const {s,d,x,start,end}=mailCtx();
+    return {from:'Marie Mauny', to:x.prenom, subject:`Votre rendez-vous est confirmé : ${fmtDay(d)} à ${start}`,
+    body:`<img class="logo" src="../logo.png" alt="">
+      <h2>Rendez-vous <span class="script">confirmé</span></h2>
+      <p>Bonjour ${x.prenom}, c'est avec plaisir que je vous accueille. Voici le récapitulatif de votre rendez-vous.</p>
+      <div class="box">
+        <div class="r"><span class="k">Séance</span><span class="v">${s.name}</span></div>
+        <div class="r"><span class="k">Quand</span><span class="v">${fmtDay(d,true)}<br>${start} à ${end}</span></div>
+        <div class="r"><span class="k">Lieu</span><span class="v">La Bruffière<br>(adresse exacte à indiquer)</span></div>
+        <div class="r"><span class="k">Tarif</span><span class="v">${s.price} €</span></div>
+      </div>
+      <div class="pay"><strong>Règlement en fin de séance, par chèque ou en espèces.</strong></div>
+      <p>Pour déplacer ou annuler le rendez-vous, répondez simplement à ce mail. Vous recevrez un rappel 48 h avant.</p>
+      <div class="sign">À très vite, Marie</div>
+      <p class="fine">Les séances sont des soins de bien-être et de relaxation. Elles ne se substituent en aucun cas à un avis ou à un traitement médical.</p>`}; },
+  reminder(){ const {s,d,x,start,end}=mailCtx();
+    return {from:'Marie Mauny', to:x.prenom, subject:`Rappel : votre rendez-vous ${d.toLocaleDateString('fr-FR',{weekday:'long'})} à ${start}`,
+    body:`<img class="logo" src="../logo.png" alt="">
+      <h2>À <span class="script">bientôt</span></h2>
+      <p>Bonjour ${x.prenom}, un petit rappel : je vous attends dans deux jours.</p>
+      <div class="box">
+        <div class="r"><span class="k">Séance</span><span class="v">${s.name}</span></div>
+        <div class="r"><span class="k">Quand</span><span class="v">${fmtDay(d,true)}<br>${start} à ${end}</span></div>
+        <div class="r"><span class="k">Lieu</span><span class="v">La Bruffière<br>(adresse exacte à indiquer)</span></div>
+      </div>
+      <div class="pay"><strong>Pensez au règlement : chèque ou espèces,</strong> en fin de séance (${s.price} €).</div>
+      <p>Un empêchement ? Répondez à ce mail, nous trouverons un autre moment.</p>
+      <div class="sign">Marie</div>`}; }
+};
+let mailKind='confirm';
+function renderMail(){
+  const m=MAILS[mailKind]();
+  $$('#mailTabs button').forEach(b=>b.classList.toggle('on',b.dataset.mail===mailKind));
+  $('#mailbox').innerHTML=`<div class="mailhead"><div><b>De</b>${m.from}</div><div><b>À</b>${m.to}</div><div class="subject">${m.subject}</div></div><div class="mailbody"><div class="mailcard">${m.body}</div></div>`;
+}
+
+/* ===================== router ===================== */
+const SCREENS=[
+  {id:'home',label:'Accueil'},
+  {sep:1},
+  {id:'book-1',label:'1 Séance'},{id:'book-2',label:'2 Date'},{id:'book-3',label:'3 Coordonnées'},{id:'book-4',label:'4 Récap'},{id:'book-5',label:'5 Confirmé'},
+  {sep:1},
+  {id:'contact',label:'Contact'},
+  {sep:1},
+  {id:'login',label:'Admin : connexion'},{id:'rdvs',label:'Admin : rendez-vous'},{id:'agenda',label:'Admin : agenda'},
+  {sep:1},
+  {id:'mails',label:'Mails'}
+];
+$('#review').insertAdjacentHTML('beforeend',SCREENS.map(s=>s.sep?'<i class="sep"></i>':`<button data-go="${s.id}">${s.label}</button>`).join(''));
+$$('.footer-slot').forEach(el=>el.appendChild($('#footerTpl').content.cloneNode(true)));
+
+/* mobile preview: the same page in a 390 px iframe, so the real media queries apply.
+   postMessage (not contentWindow) because file:// pages cannot read each other. */
+const EMBED = location.search==='?embed';
+let currentId = 'home';
+if(EMBED){
+  document.body.classList.add('embed');
+  addEventListener('message',e=>{ if(e.data && e.data.go) go(e.data.go); });
+} else {
+  $('#review').insertAdjacentHTML('beforeend','<button class="mobile-toggle" id="mobileBtn" aria-pressed="false">Mobile</button>');
+  $('#mobileBtn').onclick=()=>{
+    const open=$('#phone').hidden;
+    $('#phone').hidden=!open;
+    $('#mobileBtn').classList.toggle('on',open);
+    $('#mobileBtn').setAttribute('aria-pressed',open);
+    if(open) $('#phoneFrame').src=location.pathname+'?embed#'+currentId;
+  };
+}
+
+function go(id){
+  currentId=id;
+  if(!EMBED && !$('#phone').hidden) $('#phoneFrame').contentWindow.postMessage({go:id},'*');
+  const view = id.startsWith('book') ? 'book' : id==='agenda'||id==='rdvs' ? 'admin' : id;
+  $$('[data-view]').forEach(v=>v.hidden = v.id!=='v-'+view);
+  document.body.classList.toggle('admin',view==='admin'||view==='login');
+  document.body.classList.remove('menu-open');
+  if(view==='book') showStep(Number(id.split('-')[1]));
+  if(view==='admin'){
+    // one page, two sections: appointments first, agenda below; the tabs only scroll
+    $$('#admTabs button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+    renderRdvs(); renderAgenda();
+    const target=$('#adm-'+id);
+    scrollTo(0, id==='rdvs' ? 0 : target.getBoundingClientRect().top+scrollY-70);
+    $$('#review button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+    history.replaceState(null,'','#'+id);
+    return;
+  }
+  if(view==='mails') renderMail();
+  $$('#review button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  scrollTo(0,0);
+  history.replaceState(null,'','#'+id);
+}
+
+/* ===================== events ===================== */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]'); if(g){ e.preventDefault(); go(g.dataset.go); return; }
+  const svc=e.target.closest('[data-svc]'); if(svc){ B.service=svc.dataset.svc; B.date=B.time=null; renderServices(); renderSide(); return; }
+  if(e.target.closest('#to2')){ go('book-2'); return; }
+  const day=e.target.closest('[data-day]'); if(day){ B.date=day.dataset.day; B.time=null; renderCal(); renderTimes(); renderSide(); return; }
+  const tm=e.target.closest('[data-time]'); if(tm){ B.time=tm.dataset.time; renderTimes(); renderSide(); return; }
+  if(e.target.closest('#to3')){ go('book-3'); return; }
+  if(e.target.closest('#prevM')){ B.month=new Date(B.month.getFullYear(),B.month.getMonth()-1,1); renderCal(); return; }
+  if(e.target.closest('#nextM')){ B.month=new Date(B.month.getFullYear(),B.month.getMonth()+1,1); renderCal(); return; }
+  if(e.target.closest('#confirmBtn')){
+    const s=svcById(B.service);
+    store.booked[B.date+' '+B.time]={service:B.service,...B.details};
+    B.confirmed=true; go('book-5'); return;
+  }
+  const tg=e.target.closest('[data-toggle]'); if(tg){
+    const [dk,t]=tg.dataset.toggle.split('|'), k=dk+' '+t;
+    store.blocked.has(k)?store.blocked.delete(k):store.blocked.add(k); renderAgenda(); return; }
+  const ds=e.target.closest('[data-delslot]'); if(ds){
+    const [dk,t]=ds.dataset.delslot.split('|'); store.extra[dk]=store.extra[dk].filter(x=>x!==t); renderAgenda(); return; }
+  const slot=e.target.closest('[data-slot]'); if(slot){ const [dk,t]=slot.dataset.slot.split('|'); slotDialog(dk,t); return; }
+  const add=e.target.closest('[data-add]'); if(add){ addDialog(add.dataset.add); return; }
+  const can=e.target.closest('[data-cancel]'); if(can){ const [dk,t]=can.dataset.cancel.split('|'); cancelBooking(dk,t); return; }
+  const ml=e.target.closest('[data-mail]'); if(ml){ mailKind=ml.dataset.mail; renderMail(); return; }
+});
+$('#wPrev').onclick=()=>{ weekStart=addDays(weekStart,-7); renderAgenda(); };
+$('#wNext').onclick=()=>{ weekStart=addDays(weekStart,7); renderAgenda(); };
+$('#wToday').onclick=()=>{ weekStart=addDays(TODAY,-((TODAY.getDay()+6)%7)); renderAgenda(); };
+$('#detailsForm').addEventListener('submit',e=>{
+  e.preventDefault(); const f=e.target; if(!f.reportValidity()) return;
+  B.details=Object.fromEntries(['prenom','email','tel','ville','message'].map(k=>[k,f.elements[k].value])); go('book-4');
+});
+$('#contactForm').addEventListener('submit',e=>{
+  e.preventDefault(); if(!e.target.reportValidity()) return; e.target.hidden=true; $('#contactThanks').hidden=false;
+});
+$('#loginForm').addEventListener('submit',e=>{ e.preventDefault(); go('rdvs'); });
+$('#burger').onclick=()=>{ const o=!document.body.classList.contains('menu-open'); document.body.classList.toggle('menu-open',o); $('#burger').setAttribute('aria-expanded',o); };
+
+go((location.hash||'#home').slice(1).replace(/^$/,'home'));
+</script>
+</body>
+</html>
