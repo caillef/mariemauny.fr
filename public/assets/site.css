@@ -129,6 +129,11 @@
   .svc .d{font-size:.86rem;color:var(--ink-soft);margin-top:6px;line-height:1.5}
   .svc .m{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
   .svc .m b{font-family:'Playfair Display',serif;font-weight:400;font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--terracotta)}
+  .gift{margin-top:14px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;border:1px dashed var(--terracotta);border-radius:16px;padding:20px}
+  .gift>div{flex:1;min-width:200px}
+  .gift svg.i{width:30px;height:30px;stroke-width:1.2;color:var(--terracotta)}
+  .gift h3{font-size:1.2rem}
+  .gift p{font-size:.88rem;color:var(--ink-soft);line-height:1.5;margin-top:4px}
   .info{margin-top:26px;background:var(--blush);border-radius:16px;padding:22px 24px}
   .info h3{font-size:1.1rem;margin-bottom:12px}
   .info ul{list-style:none;display:grid;gap:10px;font-size:.92rem;color:var(--ink-soft)}

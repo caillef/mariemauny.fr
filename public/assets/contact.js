@@ -26,6 +26,10 @@
     return !!first;
   }
 
+  if (new URLSearchParams(location.search).get('sujet') === 'bon-cadeau') {
+    form.elements.message.value = 'Bonjour Marie,\n\nJe souhaite offrir un bon cadeau. Pouvez-vous me recontacter pour définir ensemble le massage ?\n\nMerci !';
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     alertBox.textContent = '';
