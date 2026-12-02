@@ -176,6 +176,7 @@
   .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
   .f.full{grid-column:1/-1}
   .f label{display:block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);margin-bottom:8px}
+  .label-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
   .f input,.f textarea{
     width:100%;font-family:'Jost',sans-serif;font-weight:300;font-size:1rem;color:var(--ink);background:#fff;
     border:1px solid rgba(var(--terracotta-rgb),.34);border-radius:12px;padding:13px 15px;transition:border-color .2s;

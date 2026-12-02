@@ -26,9 +26,14 @@
     return !!first;
   }
 
-  if (new URLSearchParams(location.search).get('sujet') === 'bon-cadeau') {
-    form.elements.message.value = 'Bonjour Marie,\n\nJe souhaite offrir un bon cadeau. Pouvez-vous me recontacter pour définir ensemble le massage ?\n\nMerci !';
+  var GIFT = 'Bonjour Marie,\n\nJe souhaite offrir un bon cadeau. Pouvez-vous me recontacter pour définir ensemble le massage ?\n\nMerci !';
+  // Appends to anything already typed, so a click never erases the visitor's text.
+  function fillGift() {
+    var box = form.elements.message, typed = box.value.trim();
+    if (typed.indexOf(GIFT) === -1) box.value = typed ? typed + '\n\n' + GIFT : GIFT;
   }
+  document.getElementById('giftFill').addEventListener('click', fillGift);
+  if (new URLSearchParams(location.search).get('sujet') === 'bon-cadeau') fillGift();
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
