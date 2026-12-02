@@ -4,9 +4,9 @@
   'use strict';
 
   var SERVICES = [
-    { id: 'femme', name: 'Séance pour les femmes', desc: 'Écoute, soutien et massage bien-être. Une séance sur mesure, à votre rythme.', min: 90, price: 75 },
+    { id: 'femme', name: 'Séance pour les femmes', desc: 'Écoute, soutien et massage bien-être ou massage énergétique Reiki. Une séance sur mesure, à votre rythme.', min: 90, price: 75 },
     { id: 'maman', name: 'Séance jeune maman', desc: 'Massage prénatal ou accompagnement postnatal.', min: 90, price: 75 },
-    { id: 'enfant', name: 'Séance pour les enfants', desc: 'Apaiser les émotions, favoriser un sommeil plus serein.', min: 60, price: 50 },
+    { id: 'enfant', name: 'Séance pour les enfants', desc: 'Massage bien-être et/ou énergétique Reiki. Apaiser les émotions, favoriser un sommeil plus serein.', min: 60, price: 50 },
     { id: 'bebe', name: 'Atelier massage bébé', desc: 'Atelier individuel, dès 2 mois.', min: 60, price: 60 }
   ];
   var RANGE_DAYS = 190; // the API accepts at most 200 days, the booking window is 6 months
