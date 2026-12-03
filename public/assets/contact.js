@@ -26,7 +26,7 @@
     return !!first;
   }
 
-  var GIFT = 'Bonjour Marie,\n\nJe souhaite offrir un bon cadeau. Pouvez-vous me recontacter pour définir ensemble le massage ?\n\nMerci !';
+  var GIFT = 'Bonjour Marie,\n\nJe souhaite offrir un bon cadeau. Pouvez-vous me recontacter pour définir ensemble la séance ?\n\nMerci !';
   // Appends to anything already typed, so a click never erases the visitor's text.
   function fillGift() {
     var box = form.elements.message, typed = box.value.trim();
