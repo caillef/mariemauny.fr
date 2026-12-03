@@ -33,7 +33,11 @@
     if (typed.indexOf(GIFT) === -1) box.value = typed ? typed + '\n\n' + GIFT : GIFT;
   }
   document.getElementById('giftFill').addEventListener('click', fillGift);
-  if (new URLSearchParams(location.search).get('sujet') === 'bon-cadeau') fillGift();
+  // Coming from the booking page for a voucher: don't send the visitor back there.
+  if (new URLSearchParams(location.search).get('sujet') === 'bon-cadeau') {
+    fillGift();
+    document.getElementById('bookCta').hidden = true;
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
